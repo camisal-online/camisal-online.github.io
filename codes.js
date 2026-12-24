@@ -1,8 +1,8 @@
 /* Student codes. The site never stores names: a code opens only its own page. */
 const CODES={
- "46c7755f2133274be950b6ea44022689": "lUoH9+rk7UtKMFteS1lgd6Hrc+0IEPDo0VnVRPd0nFX6kd+rMYFoll2Zju+dGuY99SPe0SZqS3Wx6clHy5RtbXqS8NifgbhL",
- "87d00400aca9a4c1603b7863a0248326": "/SReQ/FD5h7pTHd9ehfTIXvZa5ltv6ki74uJdumT0lUmZbE3Dx9U33TkHniXr7ik7+hUSKn4G0YTTKRR2yzt5zLUHyB4ko0w",
- "b03a61079e05bc3805d7e8aa7a49a8e4": "l3x2hMx3yGWt76XQa2jvqIseKS9d/pWAOvREskcDu3xQJEbcWh/2AGzgxYJ4V5o94Tk9VQHzuo9e7eZPo6FxeaRl5xCbPiUL"
+ "0aaa3b2770a71589b007835e1250e305": "/PiHkDdGRzG39gjx2rluil6pCkQ6Cr4NBbWT8fziW+XqRCgfUxQ7d3obSvy+kFnvmndUYzcBVXXJ4uU955jFTeTAlE56vHdM",
+ "c490a0ed0ad5a3a660c2faabe0a66e3b": "He/DZVj4p8yCZ/jlc4g/crruSb1rhCSF/bPDYzE2y5W0GQXY4JN6Ipdwq0fXKvFsqi3Myxwu+L2yR6OalWGbrRVBm9aGwOnD",
+ "dc68a9d2723de6ad00a1e937ff8441f9": "HQ0W7QHLBIflug3GmP6Qh8RhBit3da1rCbPNcPp4CqeXoNpkQ9ZRfOaOaAaCngqVQPHZuwspvgYPVJs4LXrpOJGW4fnZCkFe"
 };
 async function openCode(code){
  const u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);

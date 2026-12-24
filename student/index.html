@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+#out{min-height:44px;margin:14px 0 0;padding:8px 16px;border:2px solid;border-radius:10px;background:none;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer}#out[hidden]{display:none}</style>
 </head>
 <body>
 <style>
@@ -36,7 +36,7 @@ header :focus-visible{outline-color:#fff;outline-offset:-4px}
 @media(max-width:480px){[role=tab]{flex:auto;padding-inline:4px;font-size:15px}.logo{width:112px;right:0;top:12px;transform:none}header p,h1{padding-right:112px}}
 </style>
 <header><div class="in">
-<img class="logo" src="../english/logo.webp" alt="English with Cami" width="640" height="640"><p class="brand"><a href="../index.html">cami.sal</a></p><h1 id="hello">Hi!</h1><p id="info"></p>
+<img class="logo" src="../english/logo.webp" alt="English with Cami" width="640" height="640"><p class="brand"><a href="../index.html">cami.sal</a></p><h1 id="hello">Hi!</h1><p id="info"></p><button id="out" type="button" hidden>Log out</button>
 <div role="tablist" aria-label="Sections">
 <button role="tab" id="t-overview" aria-controls="overview">Overview</button>
 <button role="tab" id="t-feedback" aria-controls="feedback">Feedback</button>
@@ -87,7 +87,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:10px 0}ta
 <section id="lessons" role="tabpanel" aria-labelledby="t-lessons" hidden><h2>Lesson plan</h2><p class="mute">Dates can change.</p><div id="plan"></div></section>
 <p class="mute" id="note" style="margin-top:36px"></p>
 </main>
-<script src="../codes.js?v=e63d85ec"></script>
+<script src="../codes.js?v=1927149a"></script>
 <script>/* An invented student, to show how the page works. */
 const DEMO={"name": "Alex", "info": "Example student with invented results", "note": "", "target": 7.5, "homework": [{"due": "2026-10-20", "title": "Describe a chart", "how": "150 words.", "skill": "Writing", "track": true, "done": true, "mark": 5}, {"due": "2026-11-17", "title": "Introduction", "how": "Say the topic and your opinion.", "skill": "Writing", "track": true, "done": true, "mark": 5.5}, {"due": "2026-11-24", "title": "Body paragraph", "how": "One idea and one example.", "skill": "Writing", "track": true, "done": false, "mark": null}, {"due": "2026-12-15", "title": "Full essay", "how": "250 words.", "skill": "Writing", "track": true, "done": true, "mark": 6}, {"due": "2099-02-20", "title": "Write a conclusion", "how": "Two sentences, no new ideas.", "skill": "Writing", "track": true, "done": false, "mark": null}], "feedback": [], "lessons": [], "results": [{"date": "2026-10-10", "test": "Mock 1", "Listening": 6, "Reading": 6.5, "Writing": 5, "Speaking": 5.5}, {"date": "2026-11-07", "test": "Mock 2", "Listening": 6.5, "Reading": 6, "Writing": 5.5, "Speaking": 6}, {"date": "2026-11-28", "test": "Mock 3", "Listening": 6.5, "Reading": 7, "Writing": 5.5, "Speaking": 6}, {"date": "2026-12-12", "test": "Mock 4", "Listening": 7, "Reading": 7, "Writing": 6, "Speaking": 6.5}, {"date": "2026-12-22", "test": "Mock 5", "Listening": 7.5, "Reading": 7, "Writing": 6.5, "Speaking": 6.5}]};</script>
 <script>
@@ -106,11 +106,16 @@ async function readSheet(S){
 }
 (async()=>{
 window.S={homework:[],feedback:[],lessons:[],results:[]};
-const code=new URLSearchParams(location.search).get('c')||'',stop=(h,p)=>{document.getElementById('hello').textContent=h;document.getElementById('info').textContent=p;document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
-if(code==='demo')Object.assign(S,DEMO);
+let code='';try{code=sessionStorage.getItem('page')||''}catch{}
+const demo=new URLSearchParams(location.search).get('c')==='demo',leave=()=>{try{sessionStorage.removeItem('page');Object.keys(localStorage).filter(k=>k.startsWith('page-')).forEach(k=>localStorage.removeItem(k))}catch{}location.replace('../english/index.html')};
+if(location.search&&!demo)history.replaceState(null,'',location.pathname);
+const stop=(h,p)=>{document.getElementById('hello').textContent=h;document.getElementById('info').textContent=p;document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
+if(demo)Object.assign(S,DEMO);
+else if(!code)return leave();
 else{
  let id=null;try{id=await openCode(code)}catch{}
- if(!id)return stop('We can’t find that page','Check the link in the message from Cami.');
+ if(!id)return leave();
+ document.getElementById('out').hidden=false;document.getElementById('out').onclick=leave;
  S.sheet=id;const box='page-'+id.slice(0,12);document.getElementById('info').textContent='Loading your page…';
  try{await readSheet(S);try{localStorage.setItem(box,JSON.stringify({...S,saved:new Date().toISOString().slice(0,10)}))}catch{}}
  catch{let old=null;try{old=JSON.parse(localStorage.getItem(box))}catch{}
