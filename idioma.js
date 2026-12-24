@@ -119,7 +119,10 @@ const L=['en','es','fr','ru'],N=['English','Español','Français','Русски�
 ["Each person has a code instead of a name. I never share who they are.","Cada persona tiene un código en lugar de un nombre. Nunca digo quién es.","Chaque personne a un code à la place de son nom. Je ne révèle jamais son identité.","У каждого участника вместо имени код. Я никогда не раскрываю, кто это."],
 ["Would you like to talk about my research?","¿Querés hablar sobre mis investigaciones?","Envie de parler de mes recherches ?","Хотите поговорить о моих исследованиях?"],
 ["I study firefighters and other first responders: how they trust, what they believe and what they risk.","Estudio a bomberos y a otras personas que responden a emergencias: cómo confían, en qué creen y qué arriesgan.","J’étudie les pompiers et les autres secouristes : comment ils se font confiance, à quoi ils croient et ce qu’ils risquent.","Я изучаю пожарных и сотрудников других экстренных служб: как они доверяют, во что верят и чем рискуют."],
-["Get to know my work","Conocé mi trabajo","Découvre mon travail","Подробнее о моей работе"]];
+["Get to know my work","Conocé mi trabajo","Découvre mon travail","Подробнее о моей работе"],
+["Your name","Tu nombre","Ton prénom","Ваше имя"],
+["Your password","Tu contraseña","Ton mot de passe","Ваш пароль"],
+["We can’t find that page. Check your name and password in the message from Cami.","No encontramos esa página. Revisá tu nombre y tu contraseña en el mensaje de Cami.","Cette page est introuvable. Vérifie ton prénom et ton mot de passe dans le message de Cami.","Страница не найдена. Проверьте имя и пароль в сообщении от Ками."]];
 const nb=s=>s.replace(/ ([?!:])/g,'\u202f$1'),M=new Map();R.forEach(r=>r.forEach(v=>{M.set(v,r);M.set(nb(v),r)}));
 let l=new URLSearchParams(location.search).get('lang');
 if(!L.includes(l)){l=null;try{l=localStorage.getItem('lang')}catch{}}
