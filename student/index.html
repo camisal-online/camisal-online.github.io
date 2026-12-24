@@ -98,9 +98,9 @@ const DEMO={"name":"Alex","info":"Example student with invented results","note":
 /* Everything on this page comes from the student's Google Sheet, found with the code in the address. */
 async function readSheet(S){
  const csv=t=>{const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}else if(k==='"')q=true;else if(k===','){r.push(c);c=''}else if(k==='\n'){r.push(c);R.push(r);r=[];c=''}else if(k!=='\r')c+=k}if(c||r.length){r.push(c);R.push(r)}return R};
- const get=async n=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${S.sheet}/gviz/tq?tqx=out:csv&headers=1&sheet=${n}&_=${Date.now()}`,{signal:a.signal,credentials:'omit'});if(!r.ok)throw 0;const [h,...b]=csv(await r.text());return b.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),(x[i]||'').trim()])))}finally{clearTimeout(t)}};
+ const get=async(n,left=2)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${S.sheet}/gviz/tq?tqx=out:csv&headers=1&sheet=${n}&_=${Date.now()}`,{signal:a.signal,credentials:'omit'});if(!r.ok)throw 0;const [h,...b]=csv(await r.text());return b.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),(x[i]||'').trim()])))}catch(e){if(!left)throw e;await new Promise(r=>setTimeout(r,700));return get(n,left-1)/* try3 */}finally{clearTimeout(t)}};
  const iso=d=>{let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(d);if(m)return[m[1],m[2].padStart(2,0),m[3].padStart(2,0)].join('-');m=/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(d);return m?[m[3],m[2].padStart(2,0),m[1].padStart(2,0)].join('-'):''};
- const [I,H,F,L,G]=await Promise.all(['Info','Homework','Feedback','Lessons','Results'].map(get));
+ const [I,H,F,L,G]=await Promise.all(['Info','Homework','Feedback','Lessons','Results'].map(n=>get(n)));
  const inf=Object.fromEntries(I.map(x=>[x.Field,x.Value])),num=v=>parseFloat((v||'').replace(',','.'))||null;if(!inf.Name)throw 0;
  S.name=inf.Name;S.info=inf.About||'';S.target=num(inf.Target);S.max=num(inf.Scale)||9;
  S.homework=H.filter(x=>x.Title).map(x=>({due:iso(x.Due),title:x.Title,how:x.Instructions}));
@@ -115,7 +115,11 @@ if(code==='demo')Object.assign(S,DEMO);
 else{
  let id=null;try{id=await openCode(code)}catch{}
  if(!id)return stop('We can’t find that page','Check the link in the message from Cami.');
- S.sheet=id;try{await readSheet(S)}catch{return stop('Your page did not load','Check your internet connection and open the link again.')}
+ S.sheet=id;const box='page-'+id.slice(0,12);document.getElementById('info').textContent='Loading your page…';
+ try{await readSheet(S);try{localStorage.setItem(box,JSON.stringify({...S,saved:new Date().toISOString().slice(0,10)}))}catch{}}
+ catch{let old=null;try{old=JSON.parse(localStorage.getItem(box))}catch{}
+  if(!old)return stop('Your page did not load','Check your internet connection and open the link again.');
+  Object.assign(S,old);S.note='No connection right now. This is your page from '+new Date(old.saved+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'.'}
 }
 document.title=S.name;
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
