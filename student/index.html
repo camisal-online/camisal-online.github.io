@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My page</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1530);--ink:light-dark(#14213d,#eef1fa);--soft:light-dark(#f1f3f9,#182448);--mute:light-dark(#54607a,#b3bdd6);--red:light-dark(#c8102e,#ff8595);--line:light-dark(#d5dae6,#34436d);--fill:light-dark(#14213d,#7f96d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:30px}h3{font-size:20px}p{margin:0}
+.in{max-width:1080px;margin:auto;padding-inline:20px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.mute{color:var(--mute);font-size:15px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#14213d;color:#fff;position:relative;overflow:hidden}
+.logo{position:absolute;z-index:1;right:20px;top:50%;transform:translateY(-50%);width:200px;height:auto}
+header .in{position:relative;z-index:1;padding-top:26px}
+header p{color:#d3daec;padding-right:210px}
+.brand{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:14px}.brand a{font:700 24px Outfit,sans-serif;color:#fff;text-decoration:none;padding:6px 0}
+h1{font-size:clamp(34px,6vw,50px);margin:6px 0 8px;padding-right:210px}
+[role=tablist]{display:flex;gap:4px;margin-top:22px}
+[role=tab]{border:0;background:#26365f;color:#fff;padding:10px 18px;border-radius:10px 10px 0 0;font-weight:600}
+[role=tab][aria-selected=true]{background:var(--bg);color:var(--ink)}
+header :focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(max-width:480px){[role=tab]{flex:auto;padding-inline:4px;font-size:15px}.logo{width:112px;right:0;top:12px;transform:none}header p,h1{padding-right:112px}}
+</style>
+<header><div class="in">
+<img class="logo" src="../english/logo.webp" alt="English with Cami" width="640" height="640"><p class="brand"><a href="../index.html">cami.sal</a></p><h1 id="hello">Hi!</h1><p id="info"></p>
+<div role="tablist" aria-label="Sections">
+<button role="tab" id="t-overview" aria-controls="overview">Overview</button>
+<button role="tab" id="t-feedback" aria-controls="feedback">Feedback</button>
+<button role="tab" id="t-errors" aria-controls="errors">My errors</button>
+<button role="tab" id="t-lessons" aria-controls="lessons">Lessons</button>
+</div></div></header>
+<style>
+main{padding-block:28px 56px}section>h2{margin-bottom:6px}
+.next{background:var(--soft);border-radius:14px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;align-items:center;margin-bottom:34px}
+.next .d{font:700 46px/1 Outfit,sans-serif;color:var(--red)}.next .d small{display:block;font-size:20px;color:var(--ink);margin-top:4px}
+.skill{display:grid;grid-template-columns:100px minmax(0,1fr) 110px;gap:14px;align-items:center;margin-top:16px}
+.skill i{display:block;height:30px;background:var(--soft);border-radius:6px;position:relative}
+.skill i span{display:block;height:100%;background:var(--fill);border-radius:6px}
+.skill i::after{content:"";position:absolute;top:-4px;bottom:-4px;width:3px;background:#c8102e;left:var(--t)}
+.skill b{font:700 22px Outfit,sans-serif}
+.block{margin-top:38px}
+.task{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.task strong{font:700 19px/1.25 Outfit,sans-serif}.task>:first-child{font-weight:600}
+.task.now>:first-child{color:var(--red)}.task.past{color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pick button{border:1px solid var(--line);background:none;border-radius:22px;padding:8px 16px}
+.pick button[aria-pressed=true]{background:#14213d;color:#fff;box-shadow:0 0 0 1px var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.score{font:700 46px/1 Outfit,sans-serif;white-space:nowrap}.score small{font-size:18px;color:var(--mute)}
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px}
+.paper{background:var(--soft);border-radius:14px;padding:24px;font-size:18px;line-height:2.05;align-self:start;white-space:pre-line}
+del{color:var(--mute);text-decoration-color:var(--red);text-decoration-thickness:2px}
+ins,.fix b{color:var(--red);font-weight:600;text-decoration:none}
+.x{cursor:pointer;border-bottom:3px solid var(--red);padding-bottom:1px}.x.on{border:0}.x:not(.on):hover{background:light-dark(#f8dde2,#4a2036)}#last{display:none}@media(max-width:680px){#last:not([hidden]){display:block;position:sticky;bottom:8px;background:#14213d;color:#fff;border-radius:12px;padding:14px 16px;margin-top:10px;box-shadow:0 0 0 2px #fff}}.bar2{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px}.bar2 button,.task button{border:1px solid var(--line);border-radius:10px;background:none;padding:8px 16px;font-weight:600}
+.paper sup{color:var(--red);font-size:13px;line-height:0;margin-left:2px}
+.paper,.top h2{overflow-wrap:anywhere}
+.fix{margin:14px 0 0;padding-left:22px}.fix li{padding:0 0 12px 4px}.fix li::marker{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px;border-top:1px solid var(--line);padding-top:24px}.two p{margin-top:8px}
+.empty{background:var(--soft);border-radius:14px;padding:32px 24px;margin-top:14px}.empty p{margin-top:8px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 44px;margin:4px 0 14px}.stats b{display:block;font:700 34px/1.1 Outfit,sans-serif}.stats span{color:var(--mute);font-size:15px}
+#chart{position:relative;touch-action:pan-y}#chart svg{display:block;width:100%;height:auto;overflow:visible}#chart text{font:14px Inter,system-ui,sans-serif;fill:var(--mute)}#chart .last{font:700 18px Outfit,sans-serif;fill:var(--ink)}
+#say{min-height:26px;margin-top:8px;font-weight:600}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:10px 0}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--mute);font-weight:600;font-size:15px}
+@media(max-width:480px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats b{font-size:30px}.stats span{display:block;font-size:14px;line-height:1.3}}
+@media(max-width:680px){.work,.two,.task{grid-template-columns:minmax(0,1fr)}.skill{grid-template-columns:82px minmax(0,1fr) 84px;gap:10px}.paper{padding:18px}.next{padding:18px;gap:6px 18px}}
+</style>
+<main class="in">
+<section id="overview" role="tabpanel" aria-labelledby="t-overview"><div id="next"></div><div><h2>Homework</h2><div id="todo"></div></div><div class="block" id="bands"><h2 id="bh">Your band in each skill</h2><p class="mute" id="goal"></p><div id="skills"></div></div>
+<div class="block" id="progress"><h2 style="margin-bottom:16px">Your progress</h2><div class="pick" id="pk" style="margin-bottom:18px"></div><div class="stats" id="stats"></div><div id="chart"></div><p id="say" aria-live="polite"></p><details><summary>See all results</summary><div style="overflow-x:auto"><table id="tb"></table></div></details></div></section>
+<section id="feedback" role="tabpanel" aria-labelledby="t-feedback" hidden><div class="pick" id="pick"></div><div id="detail"></div></section>
+<section id="errors" role="tabpanel" aria-labelledby="t-errors" hidden><h2>Errors to stop repeating</h2><div id="log"></div></section>
+<section id="lessons" role="tabpanel" aria-labelledby="t-lessons" hidden><h2>Lesson plan</h2><p class="mute">Dates can change.</p><div id="plan"></div></section>
+<p class="mute" id="note" style="margin-top:36px"></p>
+</main>
+<script src="../codes.js"></script>
+<script>/* An invented student, to show how the page works. */
+const DEMO={"name":"Alex","info":"Example student with invented results","note":"","target":7.5,"homework":[{"due":"2027-02-20","title":"Write a conclusion","how":"Two sentences, no new ideas."}],"feedback":[],"lessons":[],"results":[
+{"date":"2026-10-10","test":"Mock 1","Listening":6,"Reading":6.5,"Writing":5,"Speaking":5.5},
+{"date":"2026-11-07","test":"Mock 2","Listening":6.5,"Reading":6,"Writing":5.5,"Speaking":6},
+{"date":"2026-12-05","test":"Mock 3","Listening":6.5,"Reading":7,"Writing":5.5,"Speaking":6},
+{"date":"2027-01-16","test":"Mock 4","Listening":7,"Reading":7,"Writing":6,"Speaking":6.5},
+{"date":"2027-02-13","test":"Mock 5","Listening":7.5,"Reading":7,"Writing":6.5,"Speaking":6.5}]};</script>
+<script>
+/* Everything on this page comes from the student's Google Sheet, found with the code in the address. */
+async function readSheet(S){
+ const csv=t=>{const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const k=t[i];if(q){if(k==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=k}else if(k==='"')q=true;else if(k===','){r.push(c);c=''}else if(k==='\n'){r.push(c);R.push(r);r=[];c=''}else if(k!=='\r')c+=k}if(c||r.length){r.push(c);R.push(r)}return R};
+ const get=async n=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),8000);try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${S.sheet}/gviz/tq?tqx=out:csv&headers=1&sheet=${n}&_=${Date.now()}`,{signal:a.signal,credentials:'omit'});if(!r.ok)throw 0;const [h,...b]=csv(await r.text());return b.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),(x[i]||'').trim()])))}finally{clearTimeout(t)}};
+ const iso=d=>{let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(d);if(m)return[m[1],m[2].padStart(2,0),m[3].padStart(2,0)].join('-');m=/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(d);return m?[m[3],m[2].padStart(2,0),m[1].padStart(2,0)].join('-'):''};
+ const [I,H,F,L,G]=await Promise.all(['Info','Homework','Feedback','Lessons','Results'].map(get));
+ const inf=Object.fromEntries(I.map(x=>[x.Field,x.Value])),num=v=>parseFloat((v||'').replace(',','.'))||null;if(!inf.Name)throw 0;
+ S.name=inf.Name;S.info=inf.About||'';S.target=num(inf.Target);S.max=num(inf.Scale)||9;
+ S.homework=H.filter(x=>x.Title).map(x=>({due:iso(x.Due),title:x.Title,how:x.Instructions}));
+ S.feedback=F.filter(x=>x.Title&&iso(x.Date)).map((x,i)=>({id:'f'+i,date:iso(x.Date),skill:x.Skill,title:x.Title,band:parseFloat(x.Band.replace(',','.'))||null,text:x.Text,why:x.Reasons.split('\n').map(y=>y.trim()).filter(Boolean),good:x['Did well'],next:x.Next}));
+ S.results=G.filter(x=>'Listening' in x&&iso(x.Date)).map(x=>({date:iso(x.Date),test:x.Test,...Object.fromEntries(['Listening','Reading','Writing','Speaking'].map(k=>[k,parseFloat((x[k]||'').replace(',','.'))||null]))}));
+ S.lessons=L.filter(x=>x.Title&&iso(x.Date)).map(x=>({date:iso(x.Date),title:x.Title,goal:x.Goal,pages:x.Pages,type:x.Type})).sort((a,b)=>a.date.localeCompare(b.date));
+}
+(async()=>{
+window.S={homework:[],feedback:[],lessons:[],results:[]};
+const code=new URLSearchParams(location.search).get('c')||'',stop=(h,p)=>{document.getElementById('hello').textContent=h;document.getElementById('info').textContent=p;document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
+if(code==='demo')Object.assign(S,DEMO);
+else{
+ let id=null;try{id=await openCode(code)}catch{}
+ if(!id)return stop('We can’t find that page','Check the link in the message from Cami.');
+ S.sheet=id;try{await readSheet(S)}catch{return stop('Your page did not load','Check your internet connection and open the link again.')}
+}
+document.title=S.name;
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tabs=['overview','feedback','errors','lessons'],skills=['Listening','Reading','Writing','Speaking'];
+const day=s=>new Date(s+'T00:00'),D=(s,o={day:'numeric',month:'short'})=>day(s).toLocaleDateString('en-GB',o);
+const now=new Date();now.setHours(0,0,0,0);
+const empty=(h,p)=>`<div class="empty"><h3>${h}</h3><p>${p}</p></div>`;
+const RX=/\{([^|{}]*)\|([^{}]*)\}/g;
+S.feedback.sort((a,b)=>b.date.localeCompare(a.date));let cur=S.feedback[0]?.id;
+$('hello').textContent=`Hi, ${S.name}!`;$('info').textContent=S.info;$('note').textContent=S.note||'';
+const nx=S.lessons.find(l=>day(l.date)>=now);
+$('next').innerHTML=nx?`<div class="next"><div class="d">${day(nx.date).getDate()}<small>${D(nx.date,{month:'short'})}</small></div><div><p class="mute">Next lesson, ${D(nx.date,{weekday:'long'})}</p><h3>${E(nx.title)}</h3><p>${E(nx.goal)}</p><p class="mute">${E(nx.pages)}</p></div></div>`:'';
+/* Results: one point per skill and test, from the Results tab and from the bands in Feedback. */
+const max=S.max||9,ielts=max===9,fm=v=>ielts?v.toFixed(1):Math.round(v)+'%',half=v=>Math.floor(v*2+.5)/2;
+const res=(S.results||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)),pts={Overall:[]};
+skills.forEach(k=>pts[k]=[...res.filter(x=>x[k]).map(x=>({date:x.date,name:x.test,v:x[k]})),...S.feedback.filter(f=>f.skill===k&&f.band).map(f=>({date:f.date,name:f.title,v:f.band}))].sort((a,b)=>a.date.localeCompare(b.date)));
+pts.Overall=res.filter(x=>skills.every(k=>x[k])).map(x=>{const m=skills.reduce((t,k)=>t+x[k],0)/4;return{date:x.date,name:x.test,v:ielts?half(m):m}});
+const some=skills.some(k=>pts[k].length);
+$('bands').hidden=!S.target&&!some;$('bh').textContent=ielts?'Your band in each skill':'Your last result in each skill';
+$('goal').textContent=S.target?`The red line is your target, ${fm(S.target)}.${ielts?" Bands are your teacher's estimates.":''}`:'';
+$('skills').innerHTML=skills.map(k=>{const b=pts[k].at(-1)?.v;return `<div class="skill"${S.target?'':' style="--t:-99px"'}><span>${k}</span><i style="${S.target?`--t:${S.target/max*100}%`:'overflow:hidden;--t:-9px'}"><span style="width:${(b||0)/max*100}%"></span></i>${b?`<b>${fm(b)}</b>`:'<span class="mute">Not tested yet</span>'}</div>`}).join('');
+$('progress').hidden=!some;
+if(some){
+ const ks=['Overall',...skills].filter(k=>pts[k].length);let k=ks[0],w=0,at=-1;
+ const draw=()=>{
+  const p=pts[k],n=p.length,vs=p.map(x=>x.v),avg=vs.reduce((a,b)=>a+b)/n,ch=vs[n-1]-vs[0];
+  $('pk').innerHTML=ks.map(x=>`<button data-k="${x}" aria-pressed="${x===k}">${x}</button>`).join('');
+  $('stats').innerHTML=`<div><b>${fm(vs[n-1])}</b><span>last result</span></div><div><b>${ielts?avg.toFixed(1):fm(avg)}</b><span>average of ${n} ${n>1?'tests':'test'}</span></div>${n>1?`<div><b>${ch>0?'+':ch<0?'−':''}${ielts?Math.abs(ch).toFixed(1):Math.round(Math.abs(ch))}</b><span>since your first test</span></div>`:''}`;
+  $('tb').innerHTML=`<tr><th>Date</th><th>Test</th><th>${k}</th></tr>`+p.slice().reverse().map(x=>`<tr><td>${D(x.date)}</td><td>${E(x.name)}</td><td>${fm(x.v)}</td></tr>`).join('');
+  w=$('chart').clientWidth;at=n-1;if(!w)return;
+  if(n<2){$('chart').innerHTML='';$('say').textContent='Your line starts with the second test.';return}
+  const h=w<520?230:280,l=ielts?34:46,rr=48,t=18,bt=34,all=S.target?[...vs,S.target]:vs,st=ielts?1:25,lo=ielts?Math.max(0,Math.floor(Math.min(...all)-.5)):0,hi=ielts?Math.min(9,Math.ceil(Math.max(...all)+.25)):100;
+  const t0=+day(p[0].date),t1=+day(p[n-1].date),X=i=>l+(t1>t0?(day(p[i].date)-t0)/(t1-t0):i/(n-1))*(w-l-rr),Y=v=>t+(hi-v)/(hi-lo)*(h-t-bt);
+  let g='';for(let v=lo;v<=hi;v+=st)g+=`<line x1="${l}" x2="${w-rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-10}" y="${Y(v)+5}" text-anchor="end">${v}${ielts?'':'%'}</text>`;
+  const c=p.map((x,i)=>[X(i),Y(x.v)]);let xl='',px=-99;
+  c.forEach((q,i)=>{const end=i===n-1;if(end||(q[0]-px>70&&c[n-1][0]-q[0]>70)){xl+=`<text x="${q[0]}" y="${h-6}" text-anchor="${i?end?'end':'middle':'start'}">${D(p[i].date)}</text>`;px=q[0]}});
+  $('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${k}: from ${fm(vs[0])} to ${fm(vs[n-1])} in ${n} tests">${g}${S.target?`<line x1="${l}" x2="${w-rr}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#c8102e" stroke-width="2" stroke-dasharray="6 5"/><text x="${l+6}" y="${Y(S.target)-7}" style="fill:var(--red);font-weight:600">Target ${fm(S.target)}</text>`:''}<polyline points="${c.map(q=>q.join()).join(' ')}" fill="none" stroke="var(--fill)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${c.map((q,i)=>`<circle data-i="${i}" cx="${q[0]}" cy="${q[1]}" r="6" fill="var(--fill)" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text class="last" x="${c[n-1][0]+12}" y="${c[n-1][1]+6}">${fm(vs[n-1])}</text>${xl}</svg>`;
+  const mark=()=>{$('chart').querySelectorAll('circle').forEach((o,i)=>o.setAttribute('r',i===at?9:6));$('say').textContent=`${D(p[at].date)}, ${p[at].name||k}: ${fm(p[at].v)}`};
+  $('chart').onpointermove=$('chart').onpointerdown=e=>{const x=e.clientX-$('chart').getBoundingClientRect().left;at=c.reduce((b,q,i)=>Math.abs(q[0]-x)<Math.abs(c[b][0]-x)?i:b,0);mark()};mark();
+ };
+ $('pk').onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;draw();$('pk').querySelector('[aria-pressed=true]').focus()}};
+ draw();new ResizeObserver(()=>{if($('chart').clientWidth!==w)draw()}).observe($('chart'));
+}
+$('todo').innerHTML=S.homework.length?S.homework.map(t=>`<div class="task now"><span>${t.due?'Due '+D(t.due):'To do'}</span><div><strong>${E(t.title)}</strong><p>${E(t.how)}</p></div></div>`).join(''):empty('Nothing to hand in','New homework will appear here.');
+function detail(){
+ $('pick').hidden=S.feedback.length<2;$('pick').innerHTML=S.feedback.map(d=>`<button data-id="${E(d.id)}" aria-pressed="${d.id===cur}">${E(d.title)}</button>`).join('');
+ const d=S.feedback.find(x=>x.id===cur);
+ if(!d){$('detail').innerHTML=empty('Your feedback will appear here','After Cami corrects your work, you will see each change and the reason for it.');return}
+ let n=0;const fixes=[];
+ const text=E(d.text).replace(RX,(m,a,b)=>{fixes.push(b);n++;return `<span class="x" role="button" tabindex="0" data-n="${n}" data-a="${a}" data-b="${b}">${a||'▢'}<sup>${n}</sup></span>`});
+ $('detail').innerHTML=`<div class="top"><div><h2>${E(d.title)}</h2><p class="mute">${E(d.skill)}, ${D(d.date)}</p></div>${d.band?`<div class="score"><small>Band</small> ${d.band.toFixed(1)}</div>`:''}</div>
+ ${n?`<div class="bar2"><p>Correct each underlined part in your head, then tap it to check. <b id="cnt" aria-live="polite">0 of ${n}</b></p><button id="all">Show all</button></div>`:''}
+ <div class="work"><div><p class="paper">${text}</p><p id="last" hidden></p></div><div><h3>Why I changed it</h3><p class="mute" id="wait" style="margin-top:10px">The reasons appear here as you check.</p><ol class="fix">${fixes.map((f,i)=>`<li value="${i+1}" hidden><b>${f.trim()}</b><br>${E(d.why[i])}</li>`).join('')}</ol></div></div>
+ <div class="two"><div><h3>What you did well</h3><p>${E(d.good)}</p></div><div><h3>What to do next</h3><p>${E(d.next)}</p></div></div>`;
+}
+const open1=x=>{if(x.classList.contains('on'))return;x.classList.add('on');x.innerHTML=`${x.dataset.a.trim()?`<del>${E(x.dataset.a)}</del> `:''}<ins>${E(x.dataset.b)}</ins><sup>${x.dataset.n}</sup>`;x.removeAttribute('role');x.removeAttribute('tabindex');$('detail').querySelector(`li[value="${x.dataset.n}"]`).hidden=false;$('wait').hidden=true;$('last').hidden=false;$('last').textContent=$('detail').querySelector(`li[value="${x.dataset.n}"]`).lastChild.textContent;const all=$('detail').querySelectorAll('.x'),on=$('detail').querySelectorAll('.x.on').length;$('cnt').textContent=`${on} of ${all.length}`;$('all').hidden=on===all.length};
+$('detail').onclick=e=>{if(e.target.id==='all')$('detail').querySelectorAll('.x').forEach(open1);else{const x=e.target.closest('.x');if(x)open1(x)}};
+$('detail').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const x=e.target.closest('.x');if(x){e.preventDefault();open1(x)}}};
+const log=S.feedback.flatMap(d=>[...d.text.matchAll(RX)].map((m,i)=>({d,a:m[1],b:m[2],w:d.why[i]})));
+$('log').innerHTML=log.length?log.map((x,i)=>`<div class="task"><span class="mute">${E(x.d.skill)}</span><div><strong>${E(x.a.trim()||'Something is missing')}</strong><div hidden><ins>${E(x.b.trim())}</ins><p>${E(x.w)}</p></div></div><button>Check</button></div>`).join(''):empty('No errors saved yet','Every correction from your feedback is collected here, so you can review them before a test.');
+$('log').onclick=e=>{const b=e.target.closest('button');if(b){const d=b.previousElementSibling.lastElementChild;d.hidden=!d.hidden;b.textContent=d.hidden?'Check':'Hide'}};
+$('plan').innerHTML=S.lessons.length?S.lessons.map((l,i)=>`<div class="task${l===nx?' now':day(l.date)<now?' past':''}"><span>${D(l.date)}</span><div><strong>${E(l.title)}</strong><p>${E(l.goal)}</p><p class="mute">${E(l.pages)}</p></div><span class="mute">${l===nx?'Next':E(l.type||'')}</span></div>`).join(''):empty('No lessons planned yet','Your plan will appear here.');
+const show=t=>tabs.forEach(x=>{const on=x===t;$(x).hidden=!on;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1});
+const route=()=>{const h=location.hash.slice(1);show(tabs.includes(h)?h:'overview')};
+const go=t=>{show(t);try{history.replaceState(null,'','#'+t)}catch{}};
+tabs.forEach((t,i)=>{$('t-'+t).onclick=()=>go(t);$('t-'+t).onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){const n=tabs[(i+k+tabs.length)%tabs.length];go(n);$('t-'+n).focus()}}});
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.id;detail();$('pick').querySelector('[aria-pressed=true]').focus()}};
+addEventListener('hashchange',route);detail();route();
+})();
+</script>
+</body>
+</html>
