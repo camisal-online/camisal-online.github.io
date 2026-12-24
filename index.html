@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cami.sal</title>
+<link rel="icon" href="icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0e1b38;color:#fff;font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;margin:0}p{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f2b632;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="idioma.js"></script>
+</head>
+<body>
+<style>
+.w{max-width:1180px;margin:auto;padding-inline:20px}
+.top{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding-block:18px}.top a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0}.top a:hover{text-decoration:underline;text-underline-offset:6px}.top .me{font:700 24px Outfit,sans-serif;margin-right:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 56px;align-items:center;padding-block:14px 56px}
+h1 img{display:block;width:min(100%,400px);height:auto}
+.lead{font-size:22px;line-height:1.45;margin:22px 0 24px;max-width:23em}
+.btn{display:inline-block;background:#f2b632;color:#0e1b38;font-weight:600;text-decoration:none;border-radius:10px;padding:14px 26px}
+#g{position:relative;width:min(100%,470px);aspect-ratio:1;margin:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#g:active{cursor:grabbing}canvas{width:100%;height:100%;display:block}
+#g button{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px;border:0;background:none;padding:0}
+#g button::before{content:"";display:block;width:18px;height:18px;margin:auto;border-radius:50%;background:#f2b632;border:3px solid #fff}
+#g button[aria-pressed=true]::before{width:26px;height:26px;background:#c8102e}
+.card{position:relative;background:#fff;color:#0e1b38;border-radius:14px;padding:12px;margin:-46px auto 0;max-width:470px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.pic{border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:#dfe8f3}.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.card h2{font-size:28px;line-height:1.1}.card p{font-size:17px;margin:4px 0 12px}
+.card button{border:0;background:#0e1b38;color:#fff;font-weight:600;border-radius:8px;padding:10px 18px;min-height:44px}
+.nogl .card{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:none}
+.lang{background:#fff;color:#0e1b38;padding-block:52px 60px}.lang h2,.soon h2{font-size:38px;line-height:1.1;margin-bottom:24px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.four a{display:flex;flex-direction:column;border-radius:16px;padding:20px 16px 22px;text-decoration:none;font-size:16px;text-align:center}.four a:hover img{transform:scale(1.04)}
+.four img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin-bottom:14px;transition:transform .2s}.four b{font:700 21px/1.15 Outfit,sans-serif;margin-bottom:6px}
+.en{background:#14213d;color:#fff}.es{background:#a9d6f0;color:#0b2c42}.fr{background:#f7e9d7;color:#4b1528}.ru{background:#1f5fa8;color:#fff}
+.who{background:#f7e9d7;color:#4b1528}.who .w,.sa .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.who img,.sa img{display:block;width:100%;height:400px;object-fit:cover}.who h2,.sa h2{font-size:44px;line-height:1.08}.who p,.sa p{font-size:20px;margin:14px 0 24px;max-width:28em}
+.who .btn,.sa .btn{background:#6b1a2e;color:#fff}
+.sa{background:#a9d6f0;color:#0b2c42}.sa .w{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.sa img{object-position:50% 74%}
+.ant{background:#f2b632;color:#3d2a00;padding-block:50px 54px}.ant .w{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between}.ant .w>div{flex:1 1 420px}.ant h2{font-size:44px;line-height:1.08}.ant p{font-size:20px;margin-top:12px;max-width:32em}.ant .btn{background:#3d2a00;color:#fff}
+.soon{padding-block:52px 58px}.soon .w>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.soon h3{font:700 22px/1.15 Outfit,sans-serif;margin:0 0 6px;color:#f2b632}
+.ct{background:#c8102e;padding:48px 20px 56px;text-align:center}.ct h2{font-size:34px;line-height:1.15;margin-bottom:20px}.ct a{display:inline-block;background:#fff;color:#0e1b38;font-weight:600;text-decoration:none;border-radius:10px;padding:13px 28px;margin:5px}
+@media(max-width:760px){main,.who .w,.sa .w{grid-template-columns:minmax(0,1fr)}main{padding-top:4px;gap:34px}h1 img{width:min(100%,310px);margin:auto}.lead{font-size:20px}.top{gap:0 10px;justify-content:space-between}.top a{font-size:14px}.top .me{width:100%}
+.four,.soon .w>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.four a{padding:14px 10px 18px;font-size:15px}.four b{font-size:18px}.soon .w>div{gap:26px 18px}.soon h3{font-size:19px;overflow-wrap:anywhere}
+.who .w,.sa .w{gap:0}.who .t,.sa .t{padding-block:34px 40px}.who .w,.sa .w{padding-inline:0}.who .t,.sa .t{padding-inline:20px}.sa img{order:-1}.who img,.sa img{height:330px}.ant .w>div{flex-basis:100%}.who h2,.sa h2,.lang h2,.soon h2,.ant h2{font-size:33px}.card{grid-template-columns:104px minmax(0,1fr)}}
+</style>
+<nav class="top w"><a class="me" href="index.html" aria-current="page">cami.sal</a><a href="about/index.html">About me</a><a href="#languages">Languages</a><a href="anthropology/index.html">Anthropology</a><a href="study-abroad/index.html">Study abroad</a><a href="#contact">Contact</a></nav>
+<main class="w">
+<div><h1><img src="camisal.webp" alt="cami.sal. Find your voice, anywhere" width="900" height="900"></h1>
+<p class="lead">I’m Cami, a language teacher from Argentina. I have lived in five countries, and I help you speak up in any of them.</p><a class="btn" href="about/index.html">Meet Cami</a></div>
+<div><div id="globe"><div id="g"><canvas id="c" role="img" aria-label="Planet Earth that turns when dragged"></canvas></div></div>
+<div class="card"><div class="pic" id="pic"></div><div aria-live="polite"><h2 id="hi"></h2><p id="where"></p><button id="next">Next country</button></div></div></div>
+</main>
+<section class="lang" id="languages"><div class="w"><h2>Choose your language</h2><div class="four">
+<a class="en" href="english/index.html"><img src="english/logo.webp" alt="" width="640" height="640"><b>English with Cami</b><span>General, IELTS and Business English</span></a>
+<a class="es" href="espanol/index.html"><img src="espanol/logo.webp" alt="" width="640" height="640"><b lang="es">Español con Cami</b><span>Spanish with an Argentine</span></a>
+<a class="fr" href="francais/index.html"><img src="francais/logo.webp" alt="" width="640" height="640"><b lang="fr">Français avec Cami</b><span>Speak French without fear</span></a>
+<a class="ru" href="russian/index.html"><img src="russian/logo.webp" alt="" width="640" height="640"><b lang="ru">Русский с Ками</b><span>Russian from zero, level A1</span></a>
+</div></div></section>
+<section class="who"><div class="w"><img src="fotos/cami.webp" alt="Portrait of Cami" width="920" height="1150" loading="lazy" style="object-position:50% 14%"><div class="t"><h2>My voice changes when I change languages</h2><p>Yours will too. I teach you to find the one that sounds like you.</p><a class="btn" href="about/index.html">Read my story</a></div></div></section>
+<section class="sa"><div class="w"><div class="t"><h2>Study abroad coaching</h2><p>Choose the country, the university or the experience that fits you, with someone who has done it.</p><a class="btn" href="study-abroad/index.html">See how it works</a></div><img src="fotos/london.webp" alt="Cami at a red telephone box in London" width="800" height="1000" loading="lazy"></div></section>
+<section class="ant"><div class="w"><div><h2>Anthropology</h2><p>I study firefighters and other first responders: how they trust, what they believe and what they risk.</p></div><a class="btn" href="anthropology/index.html">Get to know my work</a></div></section>
+<section class="soon"><div class="w"><h2>Coming soon</h2><div>
+<div><h3>Public speaking</h3><p>Stand up, be heard and hold the room.</p></div>
+<div><h3>Business communication</h3><p>Speak and write clearly at work.</p></div>
+<div><h3>Intercultural communication</h3><p>Understand people who do things differently.</p></div>
+</div></div></section>
+<section class="ct" id="contact"><h2>Want to learn with me? Write to me.</h2><div><a href="https://t.me/Camisalok" target="_blank" rel="noopener">Telegram</a><a href="https://www.instagram.com/cami.sal1/" target="_blank" rel="noopener">Instagram</a></div></section>
+<script>
+{
+/* One line per country. */
+const P=[
+ {name:'Argentina',lat:-54.8,lon:-68.3,say:'Where I am from.',photo:'fotos/ushuaia.webp'},
+ {name:'United Kingdom',lat:51.5,lon:-0.1,say:'I lived here.',photo:'fotos/london.webp'},
+ {name:'France',lat:45.76,lon:4.84,say:'I travelled here.',photo:'fotos/lyon.webp'},
+ {name:'Italy',lat:41.9,lon:12.5,say:'I travelled here.',photo:'fotos/rome.webp'},
+ {name:'Turkey',lat:38.65,lon:34.83,say:'I lived here.',photo:'fotos/cappadocia.webp'},
+ {name:'United States',lat:44.97,lon:-110.7,say:'I lived here.',photo:'fotos/yellowstone.webp'},
+ {name:'Russia',lat:55.75,lon:37.6,say:'I live here now.',photo:'fotos/moscow.webp'}];
+const $=i=>document.getElementById(i),R=Math.PI/180,K=.9,box=$('g'),cv=$('c');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lon=-58.4,lat=-22,to=null,drag=null,idle=!calm,sel=0,moved=0;
+$('next').onclick=()=>pick((sel+1)%P.length);
+const dots=P.map((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',p.name);b.onclick=()=>{if(moved<6)pick(i)};box.append(b);return b});
+function card(i){sel=i;const p=P[i];$('hi').textContent=T(p.name);$('where').textContent=T(p.say);
+ $('pic').replaceChildren(Object.assign(new Image(),{src:p.photo,alt:'Cami in '+p.name}));
+ dots.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+function pick(i){card(i);idle=false;const d=((P[i].lon-lon+540)%360)-180;to={lon:lon+d,lat:P[i].lat*.75};if(calm){lon=to.lon;lat=to.lat;to=null}}
+box.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;idle=false;to=null};
+addEventListener('pointermove',e=>{if(!drag)return;const x=e.clientX-drag[0],y=e.clientY-drag[1];moved+=Math.abs(x)+Math.abs(y);drag=[e.clientX,e.clientY];const s=115/box.clientWidth;lon-=x*s*1.1;lat=Math.max(-70,Math.min(70,lat+y*s))});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>drag=null);
+const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true});let ready=false,U={};
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 o;uniform float px;
+void main(){vec2 p=v/${K};float r=length(p);float z=sqrt(max(0.,1.-r*r));
+float la=asin(clamp(p.y*cos(o.y)+z*sin(o.y),-1.,1.));float lo=o.x+atan(p.x,z*cos(o.y)-p.y*sin(o.y));
+vec3 c=pow(texture2D(t,vec2(fract(lo/6.2831853+.5),.5-la/3.14159265)).rgb,vec3(.72));
+float d=clamp(dot(vec3(p,z),vec3(-.4,.45,.8)),0.,1.);c*=.35+.95*d;float f=pow(1.-z,2.6);c=mix(c,vec3(.5,.75,1.)*(.4+.6*d),f*.55);
+float m=clamp((1.-r)/px+.5,0.,1.);float g=pow(clamp(1.-(r-1.)/.11,0.,1.),2.)*.5*(1.-m);gl_FragColor=vec4(c*m+vec3(.5,.75,1.)*g,m+g);}`));
+ gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ U={o:gl.getUniformLocation(pr,'o'),px:gl.getUniformLocation(pr,'px')};
+ const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true};im.src='earth.jpg';
+}else{$('globe').hidden=true;$('globe').parentNode.className='nogl'}
+let last='';
+function frame(){
+ requestAnimationFrame(frame);
+ if(to){lon+=(to.lon-lon)*.09;lat+=(to.lat-lat)*.09;if(Math.abs(to.lon-lon)+Math.abs(to.lat-lat)<.05)to=null}else if(idle)lon+=.06;
+ const w=box.clientWidth,k=[lon.toFixed(2),lat.toFixed(2),w,ready].join();if(k===last||!w)return;last=k;
+ const la=lat*R;
+ P.forEach((p,i)=>{const a=p.lat*R,b=(p.lon-lon)*R,x=Math.cos(a)*Math.sin(b),y=Math.sin(a)*Math.cos(la)-Math.cos(a)*Math.cos(b)*Math.sin(la),z=Math.sin(a)*Math.sin(la)+Math.cos(a)*Math.cos(b)*Math.cos(la);
+  dots[i].style.transform=`translate(${(x*K+1)*w/2}px,${(1-y*K)*w/2}px)`;dots[i].style.visibility=z>.12?'visible':'hidden'});
+ if(!ready)return;const n=Math.round(w*Math.min(2,devicePixelRatio||1));if(cv.width!==n){cv.width=cv.height=n}
+ gl.viewport(0,0,n,n);gl.uniform2f(U.o,lon*R,la);gl.uniform1f(U.px,2/(n*K));gl.drawArrays(gl.TRIANGLES,0,3);
+}
+card(0);frame();P.forEach(p=>{new Image().src=p.photo});
+}
+</script>
+</body>
+</html>
