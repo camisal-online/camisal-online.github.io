@@ -20,11 +20,12 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #out{min-height:44px;margin:14px 0 0;padding:8px 16px;border:2px solid;border-radius:10px;background:none;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer}#out[hidden]{display:none}</style>
-</head>
+<script src="../idioma.js?v=7119b4bb"></script></head>
 <body>
 <style>
 header{background:#14213d;color:#fff;position:relative;overflow:hidden}
 .logo{position:absolute;z-index:1;right:20px;top:50%;transform:translateY(-50%);width:200px;height:auto}
+header .brand{align-items:center;gap:0 26px!important;margin-bottom:12px}header nav .me{flex:none!important}.skill{grid-template-columns:128px minmax(0,1fr) 110px!important}@media(max-width:480px){.logo{top:66px!important}html[lang=ru] h1{font-size:27px!important}[role=tab]{white-space:nowrap;font-size:14px!important}header .brand{justify-content:space-between}.skill{grid-template-columns:112px minmax(0,1fr) 62px!important;gap:10px!important}}
 header .in{position:relative;z-index:1;padding-top:26px}
 header p{color:#d3daec;padding-right:210px}
 .brand{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:14px}.brand a{font:700 24px Outfit,sans-serif;color:#fff;text-decoration:none;padding:6px 0}
@@ -36,7 +37,7 @@ header :focus-visible{outline-color:#fff;outline-offset:-4px}
 @media(max-width:480px){[role=tab]{flex:auto;padding-inline:4px;font-size:15px}.logo{width:112px;right:0;top:12px;transform:none}header p,h1{padding-right:112px}}
 </style>
 <header><div class="in">
-<img class="logo" src="../english/logo.webp" alt="English with Cami" width="640" height="640"><p class="brand"><a href="../index.html">cami.sal</a></p><h1 id="hello">Hi!</h1><p id="info"></p><button id="out" type="button" hidden>Log out</button>
+<img class="logo" src="../english/logo.webp" alt="English with Cami" width="640" height="640"><nav class="brand"><a class="me" href="../index.html">cami.sal</a></nav><h1 id="hello">Hi!</h1><p id="info"></p><button id="out" type="button" hidden>Log out</button>
 <div role="tablist" aria-label="Sections">
 <button role="tab" id="t-overview" aria-controls="overview">Overview</button>
 <button role="tab" id="t-feedback" aria-controls="feedback">Feedback</button>
@@ -105,61 +106,64 @@ async function readSheet(S){
  S.lessons=L.filter(x=>x.Title&&iso(x.Date)).map(x=>({date:iso(x.Date),title:x.Title,goal:x.Goal,pages:x.Pages,type:x.Type})).sort((a,b)=>a.date.localeCompare(b.date));
 }
 (async()=>{
+const W=(s,...a)=>T(s).replace(/\{(\d)\}/g,(m,i)=>a[i]),lang=()=>document.documentElement.lang,LOC=()=>({es:'es-AR',fr:'fr-FR',ru:'ru-RU'})[lang()]||'en-GB';
+if(document.readyState==='loading')await new Promise(r=>addEventListener('DOMContentLoaded',()=>setTimeout(r)));
+const first=lang();new MutationObserver(()=>{if(lang()!==first)location.reload()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.S={homework:[],feedback:[],lessons:[],results:[]};
 let code='';try{code=sessionStorage.getItem('page')||''}catch{}
 const demo=new URLSearchParams(location.search).get('c')==='demo',leave=()=>{try{sessionStorage.removeItem('page');Object.keys(localStorage).filter(k=>k.startsWith('page-')).forEach(k=>localStorage.removeItem(k))}catch{}location.replace('../english/index.html')};
 if(location.search&&!demo)history.replaceState(null,'',location.pathname);
-const stop=(h,p)=>{document.getElementById('hello').textContent=h;document.getElementById('info').textContent=p;document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
+const stop=(h,p)=>{document.getElementById('hello').textContent=T(h);document.getElementById('info').textContent=T(p);document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
 if(demo)Object.assign(S,DEMO);
 else if(!code)return leave();
 else{
  let id=null;try{id=await openCode(code)}catch{}
  if(!id)return leave();
  document.getElementById('out').hidden=false;document.getElementById('out').onclick=leave;
- S.sheet=id;const box='page-'+id.slice(0,12);document.getElementById('info').textContent='Loading your page…';
+ S.sheet=id;const box='page-'+id.slice(0,12);document.getElementById('info').textContent=T('Loading your page…');
  try{await readSheet(S);try{localStorage.setItem(box,JSON.stringify({...S,saved:new Date().toISOString().slice(0,10)}))}catch{}}
  catch{let old=null;try{old=JSON.parse(localStorage.getItem(box))}catch{}
-  if(!old)return stop('Your page did not load','Check your internet connection and open the link again.');
-  Object.assign(S,old);S.note='No connection right now. This is your page from '+new Date(old.saved+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})+'.'}
+  if(!old)return stop('Your page did not load','Check your internet connection and try again.');
+  Object.assign(S,old);S.note=W('No connection right now. This is your page from {0}.',new Date(old.saved+'T00:00').toLocaleDateString(LOC(),{day:'numeric',month:'long'}))}
 }
 document.title=S.name;
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const tabs=['overview','feedback','errors','lessons'],skills=['Listening','Reading','Writing','Speaking'];
-const day=s=>new Date(s+'T00:00'),D=(s,o={day:'numeric',month:'short'})=>day(s).toLocaleDateString('en-GB',o);
+const day=s=>new Date(s+'T00:00'),D=(s,o={day:'numeric',month:'short'})=>day(s).toLocaleDateString(LOC(),o);
 const now=new Date();now.setHours(0,0,0,0);
-const empty=(h,p)=>`<div class="empty"><h3>${h}</h3><p>${p}</p></div>`;
+const empty=(h,p)=>`<div class="empty"><h3>${T(h)}</h3><p>${T(p)}</p></div>`;
 const RX=/\{([^|{}]*)\|([^{}]*)\}/g;
 S.feedback.sort((a,b)=>b.date.localeCompare(a.date));let cur=S.feedback[0]?.id;
-$('hello').textContent=`Hi, ${S.name}!`;$('info').textContent=S.info;$('note').textContent=S.note||'';
+$('hello').textContent=W('Hi, {0}!',S.name);$('info').textContent=T(S.info);$('note').textContent=S.note||'';
 const nx=S.lessons.find(l=>day(l.date)>=now);
-$('next').innerHTML=nx?`<div class="next"><div class="d">${day(nx.date).getDate()}<small>${D(nx.date,{month:'short'})}</small></div><div><p class="mute">Next lesson, ${D(nx.date,{weekday:'long'})}</p><h3>${E(nx.title)}</h3><p>${E(nx.goal)}</p><p class="mute">${E(nx.pages)}</p></div></div>`:'';
+$('next').innerHTML=nx?`<div class="next"><div class="d">${day(nx.date).getDate()}<small>${D(nx.date,{month:'short'})}</small></div><div><p class="mute">${W('Next lesson, {0}',D(nx.date,{weekday:'long'}))}</p><h3>${E(nx.title)}</h3><p>${E(nx.goal)}</p><p class="mute">${E(nx.pages)}</p></div></div>`:'';
 /* Results: one point per skill and test, from the Results tab and from the bands in Feedback. */
 const max=S.max||9,ielts=max===9,fm=v=>ielts?v.toFixed(1):Math.round(v)+'%',half=v=>Math.floor(v*2+.5)/2;
 const res=(S.results||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)),pts={Overall:[]};
 skills.forEach(k=>pts[k]=[...res.filter(x=>x[k]).map(x=>({date:x.date,name:x.test,v:x[k]})),...S.homework.filter(t=>t.done&&t.mark&&t.skill===k&&t.due).map(t=>({date:t.due,name:t.title,v:t.mark})),...S.feedback.filter(f=>f.skill===k&&f.band).map(f=>({date:f.date,name:f.title,v:f.band}))].sort((a,b)=>a.date.localeCompare(b.date)));
 pts.Overall=res.filter(x=>skills.every(k=>x[k])).map(x=>{const m=skills.reduce((t,k)=>t+x[k],0)/4;return{date:x.date,name:x.test,v:ielts?half(m):m}});
 const some=skills.some(k=>pts[k].length);
-$('bands').hidden=!S.target&&!some;$('bh').textContent=ielts?'Your band in each skill':'Your last result in each skill';
-$('goal').textContent=S.target?`The red line is your target, ${fm(S.target)}.${ielts?" Bands are your teacher's estimates.":''}`:'';
-$('skills').innerHTML=skills.map(k=>{const b=pts[k].at(-1)?.v;return `<div class="skill"${S.target?'':' style="--t:-99px"'}><span>${k}</span><i style="${S.target?`--t:${S.target/max*100}%`:'overflow:hidden;--t:-9px'}"><span style="width:${(b||0)/max*100}%"></span></i>${b?`<b>${fm(b)}</b>`:'<span class="mute">Not tested yet</span>'}</div>`}).join('');
+$('bands').hidden=!S.target&&!some;$('bh').textContent=T(ielts?'Your band in each skill':'Your last result in each skill');
+$('goal').textContent=S.target?W('The red line is your target, {0}.',fm(S.target))+(ielts?' '+T('Bands are your teacher’s estimates.'):''):'';
+$('skills').innerHTML=skills.map(k=>{const b=pts[k].at(-1)?.v;return `<div class="skill"${S.target?'':' style="--t:-99px"'}><span>${T(k)}</span><i style="${S.target?`--t:${S.target/max*100}%`:'overflow:hidden;--t:-9px'}"><span style="width:${(b||0)/max*100}%"></span></i>${b?`<b>${fm(b)}</b>`:'<span class="mute">'+T('Not tested yet')+'</span>'}</div>`}).join('');
 $('progress').hidden=false;
 if(!some){$('pk').hidden=$('progress').querySelector('details').hidden=true;$('chart').innerHTML=empty('Your chart starts with your work','Hand in your homework and take your tests. From your second mark, you will see here how you are doing.')}
 if(some){
  const ks=['Overall',...skills].filter(k=>pts[k].length);let k=ks[0],w=0,at=-1;
  const draw=()=>{
   const p=pts[k],n=p.length,vs=p.map(x=>x.v),avg=vs.reduce((a,b)=>a+b)/n,ch=vs[n-1]-vs[0];
-  $('pk').innerHTML=ks.map(x=>`<button data-k="${x}" aria-pressed="${x===k}">${x}</button>`).join('');
-  $('stats').innerHTML=`<div><b>${fm(vs[n-1])}</b><span>last result</span></div><div><b>${ielts?avg.toFixed(1):fm(avg)}</b><span>average of ${n} ${n>1?'marks':'mark'}</span></div>${n>1?`<div><b>${ch>0?'+':ch<0?'−':''}${ielts?Math.abs(ch).toFixed(1):Math.round(Math.abs(ch))}</b><span>since your first mark</span></div>`:''}`;
-  $('tb').innerHTML=`<tr><th>Date</th><th>Work</th><th>${k}</th></tr>`+p.slice().reverse().map(x=>`<tr><td>${D(x.date)}</td><td>${E(x.name)}</td><td>${fm(x.v)}</td></tr>`).join('');
+  $('pk').innerHTML=ks.map(x=>`<button data-k="${x}" aria-pressed="${x===k}">${T(x)}</button>`).join('');
+  $('stats').innerHTML=`<div><b>${fm(vs[n-1])}</b><span>${T('last result')}</span></div><div><b>${ielts?avg.toFixed(1):fm(avg)}</b><span>${n>1?W('average of {0} marks',n):T('average of 1 mark')}</span></div>${n>1?`<div><b>${ch>0?'+':ch<0?'−':''}${ielts?Math.abs(ch).toFixed(1):Math.round(Math.abs(ch))}</b><span>${T('since your first mark')}</span></div>`:''}`;
+  $('tb').innerHTML=`<tr><th>${T('Date')}</th><th>${T('Work')}</th><th>${T(k)}</th></tr>`+p.slice().reverse().map(x=>`<tr><td>${D(x.date)}</td><td>${E(x.name)}</td><td>${fm(x.v)}</td></tr>`).join('');
   w=$('chart').clientWidth;at=n-1;if(!w)return;
-  if(n<2){$('chart').innerHTML='';$('say').textContent='Your line starts with the second mark.';return}
+  if(n<2){$('chart').innerHTML='';$('say').textContent=T('Your line starts with the second mark.');return}
   const h=w<520?230:280,l=ielts?34:46,rr=48,t=18,bt=34,all=S.target?[...vs,S.target]:vs,st=ielts?1:25,lo=ielts?Math.max(0,Math.floor(Math.min(...all)-.5)):0,hi=ielts?Math.min(9,Math.ceil(Math.max(...all)+.25)):100;
   const t0=+day(p[0].date),t1=+day(p[n-1].date),X=i=>l+(t1>t0?(day(p[i].date)-t0)/(t1-t0):i/(n-1))*(w-l-rr),Y=v=>t+(hi-v)/(hi-lo)*(h-t-bt);
   let g='';for(let v=lo;v<=hi;v+=st)g+=`<line x1="${l}" x2="${w-rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-10}" y="${Y(v)+5}" text-anchor="end">${v}${ielts?'':'%'}</text>`;
   const c=p.map((x,i)=>[X(i),Y(x.v)]);let xl='',px=-99;
   c.forEach((q,i)=>{const end=i===n-1;if(end||(q[0]-px>70&&c[n-1][0]-q[0]>70)){xl+=`<text x="${q[0]}" y="${h-6}" text-anchor="${i?end?'end':'middle':'start'}">${D(p[i].date)}</text>`;px=q[0]}});
-  $('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${k}: from ${fm(vs[0])} to ${fm(vs[n-1])} in ${n} marks">${g}${S.target?`<line x1="${l}" x2="${w-rr}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#c8102e" stroke-width="2" stroke-dasharray="6 5"/><text x="${l+6}" y="${Y(S.target)-7}" style="fill:var(--red);font-weight:600">Target ${fm(S.target)}</text>`:''}<polyline points="${c.map(q=>q.join()).join(' ')}" fill="none" stroke="var(--fill)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${c.map((q,i)=>`<circle data-i="${i}" cx="${q[0]}" cy="${q[1]}" r="6" fill="var(--fill)" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text class="last" x="${c[n-1][0]+12}" y="${c[n-1][1]+6}">${fm(vs[n-1])}</text>${xl}</svg>`;
-  const mark=()=>{$('chart').querySelectorAll('circle').forEach((o,i)=>o.setAttribute('r',i===at?9:6));$('say').textContent=`${D(p[at].date)}, ${p[at].name||k}: ${fm(p[at].v)}`};
+  $('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${W('{0}: from {1} to {2} in {3} marks',T(k),fm(vs[0]),fm(vs[n-1]),n)}">${g}${S.target?`<line x1="${l}" x2="${w-rr}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#c8102e" stroke-width="2" stroke-dasharray="6 5"/><text x="${l+6}" y="${Y(S.target)-7}" style="fill:var(--red);font-weight:600">${W('Target {0}',fm(S.target))}</text>`:''}<polyline points="${c.map(q=>q.join()).join(' ')}" fill="none" stroke="var(--fill)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${c.map((q,i)=>`<circle data-i="${i}" cx="${q[0]}" cy="${q[1]}" r="6" fill="var(--fill)" stroke="var(--bg)" stroke-width="2"/>`).join('')}<text class="last" x="${c[n-1][0]+12}" y="${c[n-1][1]+6}">${fm(vs[n-1])}</text>${xl}</svg>`;
+  const mark=()=>{$('chart').querySelectorAll('circle').forEach((o,i)=>o.setAttribute('r',i===at?9:6));$('say').textContent=`${D(p[at].date)}, ${p[at].name||T(k)}: ${fm(p[at].v)}`};
   $('chart').onpointermove=$('chart').onpointerdown=e=>{const x=e.clientX-$('chart').getBoundingClientRect().left;at=c.reduce((b,q,i)=>Math.abs(q[0]-x)<Math.abs(c[b][0]-x)?i:b,0);mark()};mark();
  };
  $('pk').onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;draw();$('pk').querySelector('[aria-pressed=true]').focus()}};
@@ -167,27 +171,27 @@ if(some){
 }
 const hw=S.homework,miss=t=>t.track&&!t.done&&t.due&&day(t.due)<now,todo=hw.filter(t=>!t.done&&!miss(t)).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')),gone=hw.filter(miss),did=hw.filter(t=>t.done),back=[...gone,...did].sort((a,b)=>b.due.localeCompare(a.due));
 const row=(t,c,l,m='')=>`<div class="task ${c}"><span>${l}</span><div><strong>${E(t.title)}</strong><p>${E(t.how)}</p></div><span>${m}</span></div>`;
-$('todo').innerHTML=(back.length?`<div class="count"><p><b>${did.length} of ${back.length}</b> handed in</p><div class="dots" aria-hidden="true">${back.slice().reverse().map(t=>`<i class="${t.done?'ok':''}"></i>`).join('')}</div></div>`:'')
- +(todo.length?todo.map(t=>row(t,'now',t.due?'Due '+D(t.due):'To do')).join(''):empty('Nothing to hand in','New homework will appear here.'))
- +(back.length?`<details><summary>Past homework</summary>${back.map(t=>t.done?row(t,'past',t.due?D(t.due):'','<b class="yes">✓ Handed in</b>'+(t.mark?'<br>'+fm(t.mark):'')):row(t,'',D(t.due),'<b class="no">Not handed in</b><br>no mark')).join('')}</details>`:'');
+$('todo').innerHTML=(back.length?`<div class="count"><p><b>${W('{0} of {1} handed in',did.length,back.length)}</b></p><div class="dots" aria-hidden="true">${back.slice().reverse().map(t=>`<i class="${t.done?'ok':''}"></i>`).join('')}</div></div>`:'')
+ +(todo.length?todo.map(t=>row(t,'now',t.due?W('Due {0}',D(t.due)):T('To do'))).join(''):empty('Nothing to hand in','New homework will appear here.'))
+ +(back.length?`<details><summary>${T('Past homework')}</summary>${back.map(t=>t.done?row(t,'past',t.due?D(t.due):'','<b class="yes">'+T('✓ Handed in')+'</b>'+(t.mark?'<br>'+fm(t.mark):'')):row(t,'',D(t.due),'<b class="no">'+T('Not handed in')+'</b><br>'+T('no mark'))).join('')}</details>`:'');
 function detail(){
  $('pick').hidden=S.feedback.length<2;$('pick').innerHTML=S.feedback.map(d=>`<button data-id="${E(d.id)}" aria-pressed="${d.id===cur}">${E(d.title)}</button>`).join('');
  const d=S.feedback.find(x=>x.id===cur);
  if(!d){$('detail').innerHTML=empty('Your feedback will appear here','After Cami corrects your work, you will see each change and the reason for it.');return}
  let n=0;const fixes=[];
  const text=E(d.text).replace(RX,(m,a,b)=>{fixes.push(b);n++;return `<span class="x" role="button" tabindex="0" data-n="${n}" data-a="${a}" data-b="${b}">${a||'▢'}<sup>${n}</sup></span>`});
- $('detail').innerHTML=`<div class="top"><div><h2>${E(d.title)}</h2><p class="mute">${E(d.skill)}, ${D(d.date)}</p></div>${d.band?`<div class="score"><small>Band</small> ${d.band.toFixed(1)}</div>`:''}</div>
- ${n?`<div class="bar2"><p>Correct each underlined part in your head, then tap it to check. <b id="cnt" aria-live="polite">0 of ${n}</b></p><button id="all">Show all</button></div>`:''}
- <div class="work"><div><p class="paper">${text}</p><p id="last" hidden></p></div><div><h3>Why I changed it</h3><p class="mute" id="wait" style="margin-top:10px">The reasons appear here as you check.</p><ol class="fix">${fixes.map((f,i)=>`<li value="${i+1}" hidden><b>${f.trim()}</b><br>${E(d.why[i])}</li>`).join('')}</ol></div></div>
- <div class="two"><div><h3>What you did well</h3><p>${E(d.good)}</p></div><div><h3>What to do next</h3><p>${E(d.next)}</p></div></div>`;
+ $('detail').innerHTML=`<div class="top"><div><h2>${E(d.title)}</h2><p class="mute">${E(T(d.skill))}, ${D(d.date)}</p></div>${d.band?`<div class="score"><small>${T('Band')}</small> ${d.band.toFixed(1)}</div>`:''}</div>
+ ${n?`<div class="bar2"><p>${T('Correct each underlined part in your head, then tap it to check.')} <b id="cnt" aria-live="polite">${W('{0} of {1}',0,n)}</b></p><button id="all">${T('Show all')}</button></div>`:''}
+ <div class="work"><div><p class="paper">${text}</p><p id="last" hidden></p></div><div><h3>${T('Why I changed it')}</h3><p class="mute" id="wait" style="margin-top:10px">${T('The reasons appear here as you check.')}</p><ol class="fix">${fixes.map((f,i)=>`<li value="${i+1}" hidden><b>${f.trim()}</b><br>${E(d.why[i])}</li>`).join('')}</ol></div></div>
+ <div class="two"><div><h3>${T('What you did well')}</h3><p>${E(d.good)}</p></div><div><h3>${T('What to do next')}</h3><p>${E(d.next)}</p></div></div>`;
 }
-const open1=x=>{if(x.classList.contains('on'))return;x.classList.add('on');x.innerHTML=`${x.dataset.a.trim()?`<del>${E(x.dataset.a)}</del> `:''}<ins>${E(x.dataset.b)}</ins><sup>${x.dataset.n}</sup>`;x.removeAttribute('role');x.removeAttribute('tabindex');$('detail').querySelector(`li[value="${x.dataset.n}"]`).hidden=false;$('wait').hidden=true;$('last').hidden=false;$('last').textContent=$('detail').querySelector(`li[value="${x.dataset.n}"]`).lastChild.textContent;const all=$('detail').querySelectorAll('.x'),on=$('detail').querySelectorAll('.x.on').length;$('cnt').textContent=`${on} of ${all.length}`;$('all').hidden=on===all.length};
+const open1=x=>{if(x.classList.contains('on'))return;x.classList.add('on');x.innerHTML=`${x.dataset.a.trim()?`<del>${E(x.dataset.a)}</del> `:''}<ins>${E(x.dataset.b)}</ins><sup>${x.dataset.n}</sup>`;x.removeAttribute('role');x.removeAttribute('tabindex');$('detail').querySelector(`li[value="${x.dataset.n}"]`).hidden=false;$('wait').hidden=true;$('last').hidden=false;$('last').textContent=$('detail').querySelector(`li[value="${x.dataset.n}"]`).lastChild.textContent;const all=$('detail').querySelectorAll('.x'),on=$('detail').querySelectorAll('.x.on').length;$('cnt').textContent=W('{0} of {1}',on,all.length);$('all').hidden=on===all.length};
 $('detail').onclick=e=>{if(e.target.id==='all')$('detail').querySelectorAll('.x').forEach(open1);else{const x=e.target.closest('.x');if(x)open1(x)}};
 $('detail').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const x=e.target.closest('.x');if(x){e.preventDefault();open1(x)}}};
 const log=S.feedback.flatMap(d=>[...d.text.matchAll(RX)].map((m,i)=>({d,a:m[1],b:m[2],w:d.why[i]})));
-$('log').innerHTML=log.length?log.map((x,i)=>`<div class="task"><span class="mute">${E(x.d.skill)}</span><div><strong>${E(x.a.trim()||'Something is missing')}</strong><div hidden><ins>${E(x.b.trim())}</ins><p>${E(x.w)}</p></div></div><button>Check</button></div>`).join(''):empty('No errors saved yet','Every correction from your feedback is collected here, so you can review them before a test.');
-$('log').onclick=e=>{const b=e.target.closest('button');if(b){const d=b.previousElementSibling.lastElementChild;d.hidden=!d.hidden;b.textContent=d.hidden?'Check':'Hide'}};
-$('plan').innerHTML=S.lessons.length?S.lessons.map((l,i)=>`<div class="task${l===nx?' now':day(l.date)<now?' past':''}"><span>${D(l.date)}</span><div><strong>${E(l.title)}</strong><p>${E(l.goal)}</p><p class="mute">${E(l.pages)}</p></div><span class="mute">${l===nx?'Next':E(l.type||'')}</span></div>`).join(''):empty('No lessons planned yet','Your plan will appear here.');
+$('log').innerHTML=log.length?log.map((x,i)=>`<div class="task"><span class="mute">${E(T(x.d.skill))}</span><div><strong>${E(x.a.trim()||T('Something is missing'))}</strong><div hidden><ins>${E(x.b.trim())}</ins><p>${E(x.w)}</p></div></div><button>${T('Check')}</button></div>`).join(''):empty('No errors saved yet','Every correction from your feedback is collected here, so you can review them before a test.');
+$('log').onclick=e=>{const b=e.target.closest('button');if(b){const d=b.previousElementSibling.lastElementChild;d.hidden=!d.hidden;b.textContent=T(d.hidden?'Check':'Hide')}};
+$('plan').innerHTML=S.lessons.length?S.lessons.map((l,i)=>`<div class="task${l===nx?' now':day(l.date)<now?' past':''}"><span>${D(l.date)}</span><div><strong>${E(l.title)}</strong><p>${E(l.goal)}</p><p class="mute">${E(l.pages)}</p></div><span class="mute">${l===nx?T('Next'):E(l.type||'')}</span></div>`).join(''):empty('No lessons planned yet','Your plan will appear here.');
 const show=t=>tabs.forEach(x=>{const on=x===t;$(x).hidden=!on;$('t-'+x).setAttribute('aria-selected',on);$('t-'+x).tabIndex=on?0:-1});
 const route=()=>{const h=location.hash.slice(1);show(tabs.includes(h)?h:'overview')};
 const go=t=>{show(t);try{history.replaceState(null,'','#'+t)}catch{}};
