@@ -422,7 +422,10 @@ const L=['en','es','fr','ru'],N=['English','Español','Français','Русски�
 ["Grammar, from Spanish","Gramática desde el español","La grammaire à partir de l’espagnol","Грамматика с опорой на испанский"],
 ["To know why, and not only repeat.","Para entender el porqué y no solo repetir.","Pour comprendre pourquoi, au lieu de seulement répéter.","Чтобы понимать почему, а не просто повторять."],
 ["Gender and the first cases","El género y los primeros casos","Le genre et les premiers cas","Род и первые падежи"],
-["The verbs of motion","Los verbos de movimiento","Les verbes de mouvement","Глаголы движения"]];
+["The verbs of motion","Los verbos de movimiento","Les verbes de mouvement","Глаголы движения"],
+["Languages and intercultural communication","Idiomas y comunicación entre culturas","Langues et communication interculturelle","Языки и межкультурная коммуникация"],
+["Learn the language and understand its people","Aprendé el idioma y entendé a su gente","Apprends la langue et comprends ceux qui la parlent","Учите язык и понимайте людей, которые на нём говорят"],
+["I’m Cami, a language teacher from Argentina. I have lived in five countries. I research anthropology and critical discourse analysis: what is behind the words. I teach English, Spanish, French and Russian on Zoom.","Soy Cami, profe de idiomas, de Argentina. Viví en cinco países. Investigo antropología y análisis crítico del discurso: lo que hay detrás de las palabras. Doy clases de inglés, español, francés y ruso por Zoom.","Je suis Cami, professeure de langues, et je viens d’Argentine. J’ai vécu dans cinq pays. Je fais de la recherche en anthropologie et en analyse critique du discours : ce qu’il y a derrière les mots. Je donne des cours d’anglais, d’espagnol, de français et de russe sur Zoom.","Я Ками, преподаватель языков из Аргентины. Я жила в пяти странах. Занимаюсь антропологией и критическим дискурс-анализом: изучаю, что стоит за словами. Преподаю английский, испанский, французский и русский в Zoom."]];
 const nb=s=>s.replace(/ ([?!:])/g,'\u202f$1'),M=new Map();R.forEach(r=>r.forEach(v=>{M.set(v,r);M.set(nb(v),r)}));
 let l=new URLSearchParams(location.search).get('lang');
 if(!L.includes(l)){l=null;try{l=localStorage.getItem('lang')}catch{}}
