@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What is your English level?</title><meta name="description" content="A free English level test: grammar, meaning and reading. About 10 minutes."><link rel="icon" href="../icon.png">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What is your English level?</title><meta name="description" content="A free English level test: grammar, meaning, reading and listening. About 15 minutes."><link rel="icon" href="../icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -22,19 +22,20 @@ button,.b{font:600 19px/1.3 Inter,system-ui,sans-serif;min-height:54px;padding:1
 #res .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 44px;align-items:center}
 #lv{font:700 clamp(110px,19vw,210px)/.85 Outfit,sans-serif;color:#f2b632}#res .lab{font-size:23px;margin-bottom:12px}
 #can{font:500 clamp(25px,3.3vw,34px)/1.25 Outfit,Montserrat,sans-serif}
-.k{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;margin-top:26px}.k h2{font-size:23px;line-height:1}.sc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0;padding:0;list-style:none}.sc li{border-top:9px solid #3a4a70;padding-top:8px;font-weight:600;color:#aebadb}.sc li.on{border-color:#f2b632}.sc li.me{color:#fff}
+.k{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;margin-top:26px}.k h2{font-size:23px;line-height:1}.sc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:0;padding:0;list-style:none}.sc li{border-top:9px solid #3a4a70;padding-top:8px;font-weight:600;color:#aebadb}.sc li.on{border-color:#f2b632}.sc li.me{color:#fff}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:44px}.two h2{font-size:29px;margin-bottom:12px}.two p{color:#d3daec}
 .msg{background:#fff;color:#14213d;border-radius:10px;padding:14px 18px;margin-bottom:14px}.two .msg{color:#14213d}.go{display:flex;flex-wrap:wrap;gap:10px}#ok{min-height:30px;margin-top:10px;font-weight:600}
+#aud{background:#fff;color:#14213d;border-radius:12px;padding:30px 28px;text-align:center}#play{width:148px;height:148px;border-radius:50%;padding:0;font-size:19px;justify-content:center;background:#c8102e;color:#fff}#play:disabled{background:#8b94a8;cursor:default}#play.on{box-shadow:0 0 0 9px #c8102e33}#left{margin:16px 0 6px;font-weight:600}#skip{background:none;color:inherit;font-weight:400;font-size:17px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .white{background:#fff;color:#14213d}.white>div{max-width:1040px;margin:auto;padding:48px 20px 60px}.white h2{font-size:36px;margin-bottom:10px}.white ol{list-style:none;margin:0 0 30px;padding:0}.white li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;padding:18px 0;border-bottom:1px solid #cfd6e6}.white li>b{grid-row:span 3;font:700 22px/1.3 Outfit}.white li strong{font-weight:600}.white .y{color:#b00d27}.white .w{color:#4a5674;font-size:17px}.white button{background:#14213d}
 html[lang=ru] #start h1{font-size:clamp(34px,5vw,56px)}
 @media(max-width:700px){#start,.two{grid-template-columns:minmax(0,1fr);gap:26px}#start img{order:-1;width:190px}#start p{font-size:19px;margin-top:14px}#start .b0{margin-top:26px}#opts{grid-template-columns:minmax(0,1fr)}#opts button{min-height:60px;font-size:20px}#q{margin:20px 0 22px}main{padding-top:8px}#res .top,.read .qs,.k{grid-template-columns:minmax(0,1fr)}.read .qs{gap:24px;margin-top:18px}.k{gap:12px}#txt{padding:18px 20px;font-size:18px;line-height:1.55}.two{margin-top:36px;gap:36px}}
-</style><script src="../idioma.js?v=390e7b14"></script></head><body>
+</style><script src="../idioma.js?v=d414e527"></script></head><body>
 <nav><a class="me" href="../index.html">cami.sal</a></nav>
 <main>
-<section id="start"><div><h1>What is your English level?</h1><p>It takes about 10 minutes, it’s free and there is no sign-up.</p><p>The questions change with your answers. If you don’t know one, say so: if you guess, your result will be wrong.</p><button class="b0" id="go">Start the test</button></div><img src="../english/logo.webp" alt="English with Cami" width="640" height="640"></section>
-<section id="quiz" hidden><div class="bar" aria-hidden="true"><i></i></div><p id="num"></p><div class="qs"><div id="txt" lang="en" hidden></div><div><h1 id="q" lang="en" tabindex="-1"></h1><div id="opts" lang="en"></div><div class="row"><button id="dk">I don’t know</button></div></div></div></section>
+<section id="start"><div><h1>What is your English level?</h1><p>It takes about 15 minutes, it’s free and there is no sign-up. The last part has audio, so have your sound ready.</p><p>The questions change with your answers. If you don’t know one, say so: if you guess, your result will be wrong.</p><button class="b0" id="go">Start the test</button></div><img src="../english/logo.webp" alt="English with Cami" width="640" height="640"></section>
+<section id="quiz" hidden><div class="bar" aria-hidden="true"><i></i></div><p id="num"></p><div class="qs"><div id="txt" lang="en" hidden></div><div id="aud" hidden><button id="play"></button><p id="left" aria-live="polite"></p><button id="skip">I can’t listen now</button></div><div><h1 id="q" lang="en" tabindex="-1"></h1><div id="opts" lang="en"></div><div class="row"><button id="dk">I don’t know</button></div></div></div></section>
 <section id="res" hidden tabindex="-1"><div class="top"><div id="lv"></div><div><h1 class="lab">Your level is around this</h1><p id="can"></p></div></div><div id="sk"></div>
-<div class="two"><div><h2>What we would work on</h2><p id="work"></p><p style="margin-top:18px">This test looks at language and reading, so it is only a guide and not an official certificate. We find your real level by talking.</p></div>
+<div class="two"><div><h2>What we would work on</h2><p id="work"></p><p style="margin-top:18px">This test looks at language, reading and listening, so it is only a guide and not an official certificate. We find your real level by talking.</p></div>
 <div><h2>Send me your result</h2><p class="msg" id="msg"></p><div class="go"><a class="b" id="tg" target="_blank" rel="noopener">Telegram</a><a class="b" id="wa" href="https://wa.me/message/IMJQOBXVEQ7XA1" target="_blank" rel="noopener">WhatsApp</a></div><p id="ok" aria-live="polite"></p></div></div></section>
 </main>
 <section class="white" id="rev" hidden><div><h2>Your answers</h2><ol></ol><button id="again">Try again</button></div></section>
@@ -61,7 +62,11 @@ const Q=[
 [['Hardly ___ the door when the phone rang.',['I had opened','had I opened','I opened','did I opened'],1,'After “hardly” at the start, the verb and the subject change places.'],
 ['“I could have done with more notice.” What does he mean?',['He finished with time to spare.','He noticed it a little late.','He did it without any help.','He wishes he had known earlier.'],3,'“I could have done with” means “I needed it, and I didn’t have it”.'],
 ['The plan fell ___ at the last minute, so we stayed at home.',['through','off','down','away'],0,'A plan that “falls through” doesn’t happen.'],
-['“With all due respect, that isn’t quite what the report says.” What is she doing?',['Praising the report.','Asking to see the report.','Disagreeing politely.','Apologising for a mistake.'],2,'“With all due respect” usually comes before a disagreement.']]];
+['“With all due respect, that isn’t quite what the report says.” What is she doing?',['Praising the report.','Asking to see the report.','Disagreeing politely.','Apologising for a mistake.'],2,'“With all due respect” usually comes before a disagreement.']],
+[['“He’s not the sharpest tool in the box.” What does the speaker mean?',['He is careless with tools.','He isn’t very clever.','He speaks too harshly.','He is tired of working.'],1,'It is an ironic way to say that someone isn’t very clever.'],
+['Were it not ___ her help, I’d still be looking for a flat.',['by','with','of','for'],3,'“Were it not for” is a formal way to say “if it weren’t for”.'],
+['The minister was at pains ___ that no decision had been taken.',['to stress','stressing','of stressing','stress'],0,'“Be at pains to” means to try very hard to do something.'],
+['“I wouldn’t put it past him.” What does the speaker think?',['He would never do it.','He did it long ago.','He is capable of doing it.','He should be forgiven.'],2,'“Not put it past someone” means that you think they could do it.']]];
 // Part 2: one text for each level. The last item of each question is the line that has the answer.
 const X=[
 ['Hi Sam,\nI’m at work today. There is soup in the fridge and bread on the table. Please walk the dog at five o’clock. I’m home at seven.\nLove, Mum',
@@ -83,32 +88,62 @@ const X=[
 ['To call a word untranslatable is usually a compliment in disguise. We mean that it holds something precious, something that only its speakers feel. Yet the same articles that declare a word untranslatable go on to explain it in a sentence or two, and readers nod, because they have felt exactly that.\n\nWhat resists translation is rarely the feeling. It is the economy: the fact that one language bothers to give the feeling a name, while another leaves its speakers to manage with a whole phrase. The lists of beautiful foreign words that circulate online therefore tell us less about distant souls than about our own taste for imagining them.',
 [['What do articles about “untranslatable” words show without meaning to?',['That feelings are different in every culture.','That the words can be explained after all.','That readers dislike long explanations.','That translators often choose badly.'],1,'…go on to explain it in a sentence or two…'],
 ['What does the writer mean by “economy”?',['The price of a good translation.','The money that these articles make.','The habit of speaking as little as possible.','Expressing something in a single word.'],3,'…one language bothers to give the feeling a name, while another leaves its speakers to manage with a whole phrase.'],
-['What is the writer’s attitude to the online lists?',['Sceptical.','Enthusiastic.','Indifferent.','Outraged.'],0,'…tell us less about distant souls than about our own taste for imagining them.']]]];
-const TEST='English test',L=['A1','A2','B1','B2','C1'],CAN=['You can say who you are and ask for simple things.','You can talk about your day and manage in a shop or on a trip.','You can tell a story, give your opinion and solve problems when you travel.','You can discuss ideas, work in the language and follow most conversations.','You understand what people really mean, even when they don’t say it.'],
-WORK=['Your first conversations, without fear.','The past, your plans and longer answers.','Speaking without translating in your head.','Precision, natural phrases and speaking under pressure.','Nuance, humour and sounding like yourself.'],
+['What is the writer’s attitude to the online lists?',['Sceptical.','Enthusiastic.','Indifferent.','Outraged.'],0,'…tell us less about distant souls than about our own taste for imagining them.']]],
+['The museum label is a curiously self-effacing form of power. It is unsigned, it sits at the edge of things, and it speaks in the tone of someone merely passing on information. Yet by the time we turn from the label to the object, the object has already been told what to say. “Acquired in 1897” does a great deal of quiet work: nobody acquires anything in that sentence, and nobody loses it either.\n\nIt would be too easy to conclude that labels should therefore confess everything. A wall of scruples is no more readable than a wall of facts, and visitors are not jurors. What might reasonably be asked is something smaller and, for institutions, rather harder: that the label should let slip, now and then, that it was written by somebody, who might have written it otherwise.',
+[['Why does the writer mention “Acquired in 1897”?',['To praise the museum for being exact.','To show how a sentence can hide who did what.','To prove that the object is authentic.','To suggest that the date is wrong.'],1,'…nobody acquires anything in that sentence, and nobody loses it either.'],
+['What does the writer think of labels that “confess everything”?',['They would be the only honest solution.','They would turn visitors into experts.','They would not be much of an improvement.','They would be impossible to check.'],2,'A wall of scruples is no more readable than a wall of facts…'],
+['What does the writer want labels to do?',['Admit sometimes that they are one person’s version.','Give the full history of every object.','Carry the signature of the museum’s director.','Leave visitors to find out for themselves.'],0,'…that it was written by somebody, who might have written it otherwise.']]]];
+// Part 3: one recording for each level, audio/1.mp3 to audio/6.mp3
+const H=[
+[['Where does Anna live?',['In Chile.','In London.','In Paris.','In Rome.'],1,'…but I live in London.'],
+['What is Anna’s job?',['She is a teacher.','She is a cook.','She is a nurse.','She is a bus driver.'],2,'I’m a nurse.'],
+['What does Anna do on Sundays?',['She cooks for her friends.','She goes to work.','She goes out for pizza.','She visits her family.'],0,'On Sundays, I cook lunch for my friends.']],
+[['Why can’t Laura come at six?',['She is ill.','She has to work.','Her train is late.','She forgot about it.'],2,'…I can’t meet you at six, because my train is late.'],
+['What time does Laura want to meet?',['6:00','6:30','7:00','7:30'],3,'Can we meet at half past seven?'],
+['Why doesn’t she want to go to the Italian place?',['It was too noisy.','It was closed.','It was very expensive.','It is too far away.'],0,'I went there last week and it was very noisy.']],
+[['How did she feel on the first day?',['Relaxed.','Ready to go home.','Proud of herself.','Angry with the teacher.'],1,'On the first day I almost went home.'],
+['What made her feel better?',['The teacher had also learned as an adult.','The other people couldn’t swim either.','Her daughter came with her.','The pool was very small.'],0,'…the teacher told us that she had learned at forty…'],
+['What can she do now?',['Swim very long distances.','Teach her daughter to swim.','Breathe without any problem.','Swim across the pool without stopping.'],3,'…last Tuesday I crossed the whole pool without stopping.']],
+[['What did she discover about running a bakery?',['There is very little baking in it.','There are never enough customers.','It is impossible to make money.','It is better to work alone.'],0,'…running a bakery has very little to do with baking.'],
+['How does she feel about her decision?',['She wishes she had never made it.','She is thinking of closing the bakery.','She is happy with it, but it had a cost.','She thinks everyone should do the same.'],2,'I don’t regret it… But I did lose something.'],
+['What advice does she give now?',['Never turn a hobby into a job.','Keep part of your hobby for yourself.','Open a business with a friend.','Only do your hobby at home.'],1,'…keep one small part of it just for themselves…']],
+[['What happens with her jokes in another language?',['Nobody understands them.','She thinks of them too late.','She translates them badly.','People laugh to be polite.'],1,'The joke arrives in your head a good three seconds after…'],
+['How does she feel when people are kind about it?',['Grateful.','Surprised.','Indifferent.','Even worse.'],3,'…which, if anything, makes it worse.'],
+['What does she now believe would help?',['Letting herself be slower.','Learning many more words.','Giving up on jokes.','Finding funnier friends.'],0,'…letting yourself be a little slower, a little stranger…']],
+[['Why does she distrust people who say they’re “just being honest”?',['They want credit for saying something unkind.','They are nearly always lying.','They talk far too much.','They never explain what they mean.'],0,'I’d like to say something unkind, and I’d like you to think better of me for it.'],
+['What was special about her grandmother?',['She kept her opinions to herself.','She said sorry after being unkind.','She told the truth and then stayed with you.','She used tea to avoid difficult conversations.'],2,'She simply told you, and then she put the kettle on.'],
+['According to the speaker, what do most people avoid?',['Telling the truth.','Hearing the truth about themselves.','Asking for help.','Staying with the person afterwards.'],3,'Staying in the room afterwards: that’s the bit most of us would sooner skip.']]];
+const TEST='English test',L=['A1','A2','B1','B2','C1','C2'].slice(0,Q.length),CAN=['You can say who you are and ask for simple things.','You can talk about your day and manage in a shop or on a trip.','You can tell a story, give your opinion and solve problems when you travel.','You can discuss ideas, work in the language and follow most conversations.','You understand what people really mean, even when they don’t say it.','You can catch irony, play with the language and say exactly what you mean.'],
+WORK=['Your first conversations, without fear.','The past, your plans and longer answers.','Speaking without translating in your head.','Precision, natural phrases and speaking under pressure.','Nuance, humour and sounding like yourself.','Style, irony and the last details that only a few people notice.'],
 MSG={en:x=>`Hi Cami! I did your English test and got ${x}. I would like to know more about your classes.`,es:x=>`¡Hola, Cami! Hice tu test de inglés y me dio ${x}. Me gustaría saber más sobre tus clases.`,fr:x=>`Bonjour Cami ! J’ai fait ton test d’anglais et j’ai obtenu ${x}. J’aimerais en savoir plus sur tes cours.`,ru:x=>`Здравствуйте, Ками! Мой результат в вашем тесте по английскому: ${x}. Хочу узнать больше о ваших занятиях.`};
 const $=i=>document.getElementById(i),bar=document.querySelector('.bar i');
-let part,lv,items,n,good,done,tried,answers,level='',lang,read;
+let part,lv,items,n,good,done,tried,answers,level='',lev,plays,snd;
+const PART=H.length?['Part 1 of 3: language','Part 2 of 3: reading','Part 3 of 3: listening']:['Part 1 of 2: language','Part 2 of 2: reading'],NAME=['Language','Reading','Listening'],MAX=(L.length-2)*4;
 const only=x=>{['start','quiz','res'].forEach(y=>$(y).hidden=y!==x);$('rev').hidden=x!=='res'};
-function start(){part=1;done=0;answers=[];tried=[];lv=2;block();scrollTo(0,0);dispatchEvent(new CustomEvent('visit',{detail:TEST+' started'}))}
-function block(){items=part===1?Q[lv]:X[lv][1];n=good=0;only('quiz');$('quiz').className=part===2?'read':'';$('txt').hidden=part===1;if(part===2)$('txt').textContent=X[lv][0];$('num').textContent=T(part===1?'Part 1 of 2: language':'Part 2 of 2: reading');ask();scrollTo(0,0)}
-function ask(){const q=items[n];bar.style.width=(part===1?done/12*60:60+done/6*40)+'%';$('q').textContent=q[0].replace('___','_____');
+function start(){part=1;done=0;answers=[];tried=[];lev=[];lv=2;block();scrollTo(0,0);dispatchEvent(new CustomEvent('visit',{detail:TEST+' started'}))}
+function sound(){plays=0;snd=new Audio('audio/'+(lv+1)+'.mp3');snd.preload='auto';
+ const say=()=>{const p=$('play'),on=!snd.paused&&!snd.ended;p.className=on?'on':'';p.disabled=on||plays>1;p.textContent=T(on?'Playing…':plays?'Play again':'Play');$('left').textContent=T(plays>1&&!on?'No more plays':plays?'You can listen one more time':'You can listen twice')};
+ $('play').onclick=()=>{plays++;snd.currentTime=0;snd.play().then(say,()=>{plays--;say();$('left').textContent=T('The audio did not load. Try again.')})};snd.onended=say;say()}
+function quiet(){if(snd){snd.onended=null;snd.pause();snd=null}}
+function block(){quiet();items=part===1?Q[lv]:part===2?X[lv][1]:H[lv];n=good=0;only('quiz');$('quiz').className=part>1?'read':'';$('txt').hidden=part!==2;$('aud').hidden=part!==3;if(part===2)$('txt').textContent=X[lv][0];if(part===3)sound();$('num').textContent=T(PART[part-1]);ask();scrollTo(0,0)}
+function ask(){const q=items[n],w=H.length?[0,44,72,100]:[0,60,100];bar.style.width=w[part-1]+done/(part===1?MAX:6)*(w[part]-w[part-1])+'%';$('q').textContent=q[0].replace('___','_____');
  $('opts').replaceChildren(...q[1].map((o,k)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>next(k);return b}));$('q').focus({preventScroll:true});
- const y=$('q').getBoundingClientRect().top;if(part===2&&n&&(y<0||y>innerHeight*.6))$('q').scrollIntoView({block:'start'})}
+ const y=$('q').getBoundingClientRect().top;if(part>1&&n&&(y<0||y>innerHeight*.6))$('q').scrollIntoView({block:'start'})}
 function next(k){const q=items[n],ok=k===q[2];answers.push([q,k,part,lv]);good+=ok;done++;if(++n<items.length)return ask();
- // a block is passed with 3 of 4 in language and 2 of 3 in reading; then the test goes up or down one level
- const pass=good>=(part===1?3:2);tried.push([lv,pass]);const to=lv+(pass?1:-1),stop=to<0||to>4||tried.some(t=>t[0]===to)||(part===2&&tried.length===2);
+ // a block is passed with 3 of 4 in language and 2 of 3 in the other parts; then the test goes up or down one level
+ const pass=good>=(part===1?3:2);tried.push([lv,pass]);const to=lv+(pass?1:-1),stop=to<0||to>=L.length||tried.some(t=>t[0]===to)||(part>1&&tried.length===2);
  if(!stop){lv=to;return block()}
- const up=tried.filter(t=>t[1]).map(t=>t[0]),r=up.length?Math.max(...up):Math.max(0,Math.min(...tried.map(t=>t[0]))-1);
- if(part===1){lang=r;part=2;done=0;tried=[];lv=r;return block()}
- read=r;end()}
+ const up=tried.filter(t=>t[1]).map(t=>t[0]);lev.push(up.length?Math.max(...up):Math.max(0,Math.min(...tried.map(t=>t[0]))-1));
+ if(part<PART.length){lv=part===1?lev[0]:Math.round((lev[0]+lev[1])/2);part++;done=0;tried=[];return block()}
+ end()}
 function text(){const m=(MSG[document.documentElement.lang]||MSG.en)(level);$('msg').textContent=m;$('tg').href='https://t.me/Camisalok?text='+encodeURIComponent(m)}
-function end(){const v=Math.floor((lang+read)/2);level=L[v];only('res');scrollTo(0,0);
+function end(){quiet();const v=Math.round(lev.reduce((a,b)=>a+b)/lev.length-.1);level=L[v];only('res');scrollTo(0,0);
  $('lv').textContent=level;$('can').textContent=T(CAN[v]);$('work').textContent=T(WORK[v]);text();$('ok').textContent='';
- $('sk').innerHTML=[['Language',lang],['Reading',read]].map(([h,x])=>`<div class="k"><h2>${T(h)}</h2><ul class="sc">${L.map((y,k)=>`<li class="${k<=x?'on':''}${k===x?' me':''}">${y}</li>`).join('')}</ul></div>`).join('');
+ $('sk').innerHTML=lev.map((x,i)=>`<div class="k"><h2>${T(NAME[i])}</h2><ul class="sc">${L.map((y,k)=>`<li class="${k<=x?'on':''}${k===x?' me':''}">${y}</li>`).join('')}</ul></div>`).join('');
  document.querySelector('#rev ol').innerHTML=answers.map(([q,k,p])=>{const g=k===q[2],gap=q[0].includes('___'),r=q[1][q[2]];
-  return `<li><b aria-hidden="true">${g?'✓':'✗'}</b><span lang="en">${gap?q[0].replace('___','<strong>'+r+'</strong>'):q[0]+' <strong>'+r+'</strong>'}</span>${g?'':`<span class="y"><span>${T('Your answer:')}</span> ${k<0?'<span>'+T('I don’t know')+'</span>':'<span lang="en">'+q[1][k]+'</span>'}</span>`}<span class="w">${p===1?T(q[3]):`<span>${T('In the text:')}</span> <span lang="en">“${q[3]}”</span>`}</span></li>`}).join('');
+  return `<li><b aria-hidden="true">${g?'✓':'✗'}</b><span lang="en">${gap?q[0].replace('___','<strong>'+r+'</strong>'):q[0]+' <strong>'+r+'</strong>'}</span>${g?'':`<span class="y"><span>${T('Your answer:')}</span> ${k<0?'<span>'+T('I don’t know')+'</span>':'<span lang="en">'+q[1][k]+'</span>'}</span>`}<span class="w">${p===1?T(q[3]):`<span>${T(p===2?'In the text:':'In the audio:')}</span> <span lang="en">“${q[3]}”</span>`}</span></li>`}).join('');
  $('res').focus({preventScroll:true});dispatchEvent(new CustomEvent('visit',{detail:TEST+' finished: '+level}))}
+$('skip').onclick=()=>{answers=answers.filter(a=>a[2]<3);end()};
 $('go').onclick=$('again').onclick=start;$('dk').onclick=()=>next(-1);
 $('wa').onclick=()=>{try{navigator.clipboard.writeText($('msg').textContent).then(()=>$('ok').textContent=T('Your message is copied. Paste it in the chat.')).catch(()=>{})}catch{}};
 new MutationObserver(()=>level&&text()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
