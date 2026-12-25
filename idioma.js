@@ -316,7 +316,10 @@ const L=['en','es','fr','ru'],N=['English','Español','Français','Русски�
 ["“Quien más, quien menos” means “everybody, to some degree”.","“Quien más, quien menos” quiere decir “todos, en mayor o menor medida”.","« Quien más, quien menos » veut dire « tout le monde, plus ou moins ».","“Quien más, quien menos” означает «все в той или иной степени»."],
 ["Here the future isn’t about time: the speaker accepts a point only to question it.","Acá el futuro no habla del tiempo: se acepta una idea solo para ponerla en duda.","Ici, le futur ne parle pas du temps : on admet une idée seulement pour la mettre en doute.","Здесь будущее время не о времени: говорящий соглашается, но только чтобы возразить."],
 ["“Ni bien” means “as soon as”. In other countries you may also hear “no bien”.","“Ni bien” quiere decir “apenas”. En otros países también vas a escuchar “no bien”.","« Ni bien » veut dire « dès que ». Dans d’autres pays, tu entendras aussi « no bien ».","“Ni bien” означает «как только». В других странах говорят и “no bien”."],
-["“Ser más papista que el Papa” means to defend something more than the people it belongs to.","“Ser más papista que el Papa” es defender algo más que los propios interesados.","« Ser más papista que el Papa » veut dire défendre une cause plus que les personnes concernées.","“Ser más papista que el Papa” значит защищать что-то усерднее, чем те, кого это касается."]];
+["“Ser más papista que el Papa” means to defend something more than the people it belongs to.","“Ser más papista que el Papa” es defender algo más que los propios interesados.","« Ser más papista que el Papa » veut dire défendre une cause plus que les personnes concernées.","“Ser más papista que el Papa” значит защищать что-то усерднее, чем те, кого это касается."],
+["Listen to me in six languages","Escuchame en seis idiomas","Écoute-moi en six langues","Послушайте меня на шести языках"],
+["I teach","Enseño","J’enseigne","Преподаю"],
+["I also speak","También hablo","Je parle aussi","Ещё говорю"]];
 const nb=s=>s.replace(/ ([?!:])/g,'\u202f$1'),M=new Map();R.forEach(r=>r.forEach(v=>{M.set(v,r);M.set(nb(v),r)}));
 let l=new URLSearchParams(location.search).get('lang');
 if(!L.includes(l)){l=null;try{l=localStorage.getItem('lang')}catch{}}
