@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #out{min-height:44px;margin:14px 0 0;padding:8px 16px;border:2px solid;border-radius:10px;background:none;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer}#out[hidden]{display:none}</style>
-<script src="../idioma.js?v=7ed919c3"></script></head>
+<script src="../idioma.js?v=fe2d979b"></script></head>
 <body>
 <style>
 header{background:#14213d;color:#fff;position:relative;overflow:hidden}
@@ -111,7 +111,7 @@ if(document.readyState==='loading')await new Promise(r=>addEventListener('DOMCon
 const first=lang();new MutationObserver(()=>{if(lang()!==first)location.reload()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.S={homework:[],feedback:[],lessons:[],results:[]};
 let code='';try{code=sessionStorage.getItem('page')||''}catch{}
-const demo=new URLSearchParams(location.search).get('c')==='demo',leave=()=>{try{sessionStorage.removeItem('page');Object.keys(localStorage).filter(k=>k.startsWith('page-')).forEach(k=>localStorage.removeItem(k))}catch{}location.replace('../english/index.html')};
+const demo=new URLSearchParams(location.search).get('c')==='demo',leave=()=>{try{sessionStorage.removeItem('page');Object.keys(localStorage).filter(k=>k.startsWith('page-')).forEach(k=>localStorage.removeItem(k))}catch{}location.replace('../english/index.html#student')};
 if(location.search&&!demo)history.replaceState(null,'',location.pathname);
 const stop=(h,p)=>{document.getElementById('hello').textContent=T(h);document.getElementById('info').textContent=T(p);document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
 if(demo)Object.assign(S,DEMO);
