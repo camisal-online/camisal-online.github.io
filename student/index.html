@@ -19,8 +19,8 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#out{min-height:44px;margin:14px 0 0;padding:8px 16px;border:2px solid;border-radius:10px;background:none;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer}#out[hidden]{display:none}</style>
-<script src="../idioma.js?v=2cd3d9d4"></script></head>
+#ex{background:#f2b632;color:#14213d;padding:10px 20px;text-align:center;font-size:17px}#ex a{color:inherit;font-weight:600;white-space:nowrap}#out{min-height:44px;margin:14px 0 0;padding:8px 16px;border:2px solid;border-radius:10px;background:none;color:inherit;font:600 16px Inter,sans-serif;cursor:pointer}#out[hidden]{display:none}</style>
+<script src="../idioma.js?v=1cbb2412"></script></head>
 <body>
 <style>
 header{background:#14213d;color:#fff;position:relative;overflow:hidden}
@@ -36,7 +36,7 @@ h1{font-size:clamp(34px,6vw,50px);margin:6px 0 8px;padding-right:210px}
 header :focus-visible{outline-color:#fff;outline-offset:-4px}
 @media(max-width:480px){[role=tab]{flex:auto;padding-inline:4px;font-size:15px}.logo{width:112px;right:0;top:12px;transform:none}header p,h1{padding-right:112px}}
 </style>
-<header><div class="in">
+<header><div id="ex" hidden><b>Example, not a real student</b><br><span>All the results are invented.</span> <a href="../index.html#contact">Ask for your free trial lesson</a></div><div class="in">
 <img class="logo" src="../english/logo.webp" alt="English with Cami" width="640" height="640"><nav class="brand"><a class="me" href="../index.html">cami.sal</a></nav><h1 id="hello">Hi!</h1><p id="info"></p><button id="out" type="button" hidden>Log out</button>
 <div role="tablist" aria-label="Sections">
 <button role="tab" id="t-overview" aria-controls="overview">Overview</button>
@@ -90,7 +90,20 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:10px 0}ta
 </main>
 <script src="../codes.js?v=1927149a"></script>
 <script>/* An invented student, to show how the page works. */
-const DEMO={"name": "Alex", "info": "Example student with invented results", "note": "", "target": 7.5, "homework": [{"due": "2026-10-20", "title": "Describe a chart", "how": "150 words.", "skill": "Writing", "track": true, "done": true, "mark": 5}, {"due": "2026-11-17", "title": "Introduction", "how": "Say the topic and your opinion.", "skill": "Writing", "track": true, "done": true, "mark": 5.5}, {"due": "2026-11-24", "title": "Body paragraph", "how": "One idea and one example.", "skill": "Writing", "track": true, "done": false, "mark": null}, {"due": "2026-12-15", "title": "Full essay", "how": "250 words.", "skill": "Writing", "track": true, "done": true, "mark": 6}, {"due": "2099-02-20", "title": "Write a conclusion", "how": "Two sentences, no new ideas.", "skill": "Writing", "track": true, "done": false, "mark": null}], "feedback": [], "lessons": [], "results": [{"date": "2026-10-10", "test": "Mock 1", "Listening": 6, "Reading": 6.5, "Writing": 5, "Speaking": 5.5}, {"date": "2026-11-07", "test": "Mock 2", "Listening": 6.5, "Reading": 6, "Writing": 5.5, "Speaking": 6}, {"date": "2026-11-28", "test": "Mock 3", "Listening": 6.5, "Reading": 7, "Writing": 5.5, "Speaking": 6}, {"date": "2026-12-12", "test": "Mock 4", "Listening": 7, "Reading": 7, "Writing": 6, "Speaking": 6.5}, {"date": "2026-12-22", "test": "Mock 5", "Listening": 7.5, "Reading": 7, "Writing": 6.5, "Speaking": 6.5}]};</script>
+const DEMO=(()=>{const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return [x.getFullYear(),String(x.getMonth()+1).padStart(2,0),String(x.getDate()).padStart(2,0)].join('-')};
+const hw=(n,title,how,done,mark)=>({due:d(n),title,how,skill:'Writing',track:true,done,mark}),t=(n,test,l,r,w,s)=>({date:d(n),test,Listening:l,Reading:r,Writing:w,Speaking:s});
+return {name:'Alex',info:'IELTS, target band 7.0',note:'',target:7,
+homework:[hw(-60,'Describe a chart','150 words.',true,5),hw(-39,'Introduction','Say the topic and your opinion.',true,5.5),hw(-32,'Body paragraph','One idea and one example.',false,null),hw(-11,'Full essay','250 words.',true,6),hw(4,'Write a conclusion','Two sentences, no new ideas.',false,null)],
+feedback:[{id:'f1',date:d(-9),skill:'Writing',title:'City life or country life?',band:null,
+text:'Many people {prefers|prefer} to live in {the big cities|big cities} because there {is|are} more jobs. {In the other hand|On the other hand}, life in the country is {more calm|calmer} and {more cheap|cheaper}. In my opinion, the best option depends {of|on} your age.',
+why:['“People” is plural, so the verb is plural too.','No article when you speak about cities in general.','“Jobs” is plural, so you need “are”.','The fixed phrase is “on the other hand”.','“Calm” is a short adjective: add -er.','“Cheap” is short too: add -er.','We say “depend on”.'],
+good:'Your opinion is clear and your ideas are in a good order.',next:'Check every verb: is the subject singular or plural?'},
+{id:'f2',date:d(-37),skill:'Writing',title:'Introduction: Technology',band:null,
+text:'Nowadays, technology {have|has} changed the way we {comunicate|communicate}. I {am agree|agree} that this is positive.',
+why:['“Technology” is singular here, so you need “has”.','Double m.','“Agree” is already a verb: no “am”.'],
+good:'You go straight to the topic.',next:'Add one reason for your opinion.'}],
+lessons:[{date:d(-7),title:'Linking ideas',goal:'Connect two sentences in three ways.',pages:'',type:'Writing'},{date:d(2),title:'Give your opinion',goal:'Speak for two minutes and give examples.',pages:'',type:'Speaking'},{date:d(9),title:'Listening for numbers',goal:'Understand prices, dates and times.',pages:'',type:'Listening'}],
+results:[t(-75,'Test 1',5.5,6,5,5.5),t(-48,'Test 2',6,6,5.5,6),t(-25,'Test 3',6,6.5,5.5,6),t(-4,'Test 4',6.5,6.5,6,6.5)]}})();</script>
 <script>
 /* Everything on this page comes from the student's Google Sheet, found with the code in the address. */
 async function readSheet(S){
@@ -114,7 +127,7 @@ let code='';try{code=sessionStorage.getItem('page')||''}catch{}
 const demo=new URLSearchParams(location.search).get('c')==='demo',leave=()=>{try{sessionStorage.removeItem('page');Object.keys(localStorage).filter(k=>k.startsWith('page-')).forEach(k=>localStorage.removeItem(k))}catch{}location.replace('../english/index.html#student')};
 if(location.search&&!demo)history.replaceState(null,'',location.pathname);
 const stop=(h,p)=>{document.getElementById('hello').textContent=T(h);document.getElementById('info').textContent=T(p);document.querySelector('main').hidden=document.querySelector('[role=tablist]').hidden=true};
-if(demo)Object.assign(S,DEMO);
+if(demo){Object.assign(S,DEMO);document.getElementById('ex').hidden=false}
 else if(!code)return leave();
 else{
  let id=null;try{id=await openCode(code)}catch{}
